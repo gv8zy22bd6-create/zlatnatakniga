@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Лично видео от Дядо Коледа на истински български: казва името на детето ви и го записва в Златната книга. Готово до 24 часа.">
+<meta property="og:title" content="Златната книга · Лично видео от Дядо Коледа">
+<meta property="og:description" content="Дядо Коледа казва името на детето ви. На истински български.">
+<meta property="og:image" content="https://zlatnatakniga.netlify.app/poster.jpg">
+<meta name="theme-color" content="#0b1433">
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Златната книга</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Marck+Script&family=Rubik:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one mobile column (max 560px) on a Lapland night. Story: hook + name → real demo → what the child sees → offer stack → order → guarantee → FAQ. Sticky order bar on phones. One deliberate night theme. */
+:root{
+  --night:#0b1430; --night-2:#111d42; --ink:#fbf6ea; --muted:#bcc6dc; --gold:#f3c15a; --gold-2:#ffe2a0;
+  --red:#d9442f; --red-2:#b8321f; --pine:#1f5a45; --paper:#f8efd9; --paper-ink:#2c1e12; --line:rgba(251,246,234,.14);
+  --display:"Playfair Display",Georgia,serif; --script:"Marck Script","Brush Script MT",cursive; --body:"Rubik",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--ink);font:16px/1.55 var(--body);overflow-x:hidden}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.wrap{position:relative;z-index:2;max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{text-wrap:balance}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(26px,7vw,32px);line-height:1.12;margin:0 0 10px}
+p{margin:0}
+.sub{color:var(--muted)}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.gold{color:var(--gold)}
+section{padding-block:44px}
+
+/* top deadline bar */
+.deadline{position:relative;z-index:4;background:var(--red-2);color:#fff;font-size:13.5px;text-align:center;padding:9px max(16px,env(safe-area-inset-right,0px)) 9px max(16px,env(safe-area-inset-left,0px));font-variant-numeric:tabular-nums}
+.deadline b{font-weight:700}
+
+/* hero */
+.hero{position:relative;margin-top:0;min-height:min(100vh,820px);display:flex;align-items:flex-end;background:#081022 url(hero.jpg) center 35%/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,34,.05) 0%,rgba(8,14,34,0) 28%,rgba(8,14,34,.78) 58%,var(--night) 100%)}
+.hero .wrap{padding-block:0 30px;width:100%}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(32px,9vw,46px);line-height:1.04;margin:8px 0 12px}
+.hero h1 em{font-style:italic;color:var(--gold-2)}
+.hero p.sub{color:#dfe5f2;font-size:16.5px}
+.namebox{margin-top:18px;background:rgba(10,16,38,.72);border:1px solid rgba(243,193,90,.45);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;backdrop-filter:blur(6px)}
+.namebox label{font-size:14px;color:var(--gold-2);font-weight:500}
+.namebox .row{display:flex;gap:8px;flex-wrap:wrap}
+.namebox input{flex:1 1 170px;min-width:0;font:600 18px var(--body);padding:14px;border-radius:12px;border:0;background:#fff;color:#1b1b1b}
+.kid-for:empty{display:none}.btn .kid-for{margin-left:-3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:15px 20px;font:700 17px var(--body);cursor:pointer;text-decoration:none;transition:transform .12s}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#3b2507;box-shadow:0 8px 26px rgba(243,193,90,.35)}
+.btn-red{background:linear-gradient(180deg,#e8573f,var(--red));color:#fff;box-shadow:0 10px 28px rgba(217,68,47,.4)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--gold-2);outline-offset:2px}
+.trust{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:13px;color:#d4dbea}
+.trust span::before{content:"✓ ";color:var(--gold)}
+
+/* demo video */
+.player{position:relative;max-width:380px;margin:16px auto 0;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(243,193,90,.35)}
+.player video{width:100%;height:100%;display:block;object-fit:cover}
+.player .play[hidden]{display:none}
+.player .play{position:absolute;inset:0;border:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.55));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;cursor:pointer;font:600 16px var(--body)}
+.player .play i{width:84px;height:84px;border-radius:50%;background:rgba(243,193,90,.95);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(243,193,90,.25);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 18px rgba(243,193,90,.08)}}
+.player .play i::after{content:"";border-left:24px solid #3b2507;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:6px}
+.note{font-size:13px;color:var(--muted);text-align:center;margin-top:12px}
+
+/* journey */
+.journey{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.journey figure{margin:0;border-radius:16px;overflow:hidden;background:var(--night-2);border:1px solid var(--line);display:flex;flex-direction:column}
+.journey img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.journey figcaption{padding:10px 12px;font-size:14px;line-height:1.35}
+.journey figcaption b{display:block;color:var(--gold-2);font-size:13px;letter-spacing:.04em}
+
+/* stack */
+.stack{background:linear-gradient(180deg,#1a1430,#140f26);border:2px solid rgba(243,193,90,.55);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.item{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}
+.item i{width:30px;height:30px;border-radius:50%;background:rgba(243,193,90,.16);color:var(--gold);display:grid;place-items:center;font-style:normal;font-weight:700}
+.item b{display:block}
+.item span{color:var(--muted);font-size:14.5px}
+.price{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px dashed rgba(243,193,90,.4);padding-top:14px}
+.price strong{font-family:var(--display);font-size:48px;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
+.price small{color:var(--muted)}
+.compare{font-size:14px;color:var(--muted)}
+
+/* order */
+form{background:var(--paper);color:var(--paper-ink);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 26px 70px rgba(0,0,0,.45)}
+form h2{color:#5a160f}
+.steps-mini{display:flex;gap:6px;font-size:12.5px;color:#7a6550;flex-wrap:wrap}
+.steps-mini span{background:#efe2c6;border-radius:999px;padding:4px 10px}
+form label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:14px}
+form label small{font-weight:400;color:#7a6550;font-size:12.5px}
+form input,form select,form textarea{font:16px var(--body);padding:13px;border:1.5px solid #d9c8a6;border-radius:12px;background:#fff;color:var(--paper-ink);width:100%}
+form textarea{min-height:84px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two>*{min-width:0}
+fieldset.sex{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+fieldset.sex legend{font-weight:600;font-size:14px;padding:0;margin-bottom:5px}
+.seg{position:relative;display:flex;border:1.5px solid #d9c8a6;border-radius:12px;overflow:hidden;background:#fff}
+.seg input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.seg label{flex:1;text-align:center;padding:13px 4px;font-weight:600;font-size:15px;cursor:pointer;color:#5a3d20}
+.seg input:checked+label{background:var(--red);color:#fff}
+.seg input:focus-visible+label{outline:3px solid var(--gold);outline-offset:-3px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{font:500 13px var(--body);border:1px solid #d9c8a6;background:#fff8ea;color:#5a3d20;border-radius:999px;padding:6px 10px;cursor:pointer}
+.bump{display:flex;gap:12px;align-items:flex-start;border:2px dashed var(--red);background:#fff1e6;border-radius:14px;padding:13px;font-weight:400 !important;cursor:pointer;flex-direction:row !important}
+.bump input{width:24px;height:24px;margin-top:2px;flex:none;accent-color:var(--red)}
+.bump b{color:#a12a18}
+.kid2{display:flex;flex-direction:column;gap:12px;border-left:3px solid var(--red);padding-left:12px}
+.kid2-h{font-family:var(--display);font-size:19px;color:#5a160f}
+.total{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:19px;font-variant-numeric:tabular-nums}
+.secure{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;font-size:12.5px;color:#7a6550}
+.after{background:#fff;border-radius:14px;padding:14px;font-size:14px;display:flex;flex-direction:column;gap:8px}
+.after b{color:#5a160f}
+.err{color:#b3261e;font-size:13px;font-weight:600}
+#done{background:#e6f3e8;border-radius:12px;padding:12px;color:#1d4a2a;font-size:14px}
+
+/* guarantee */
+.guar{display:grid;grid-template-columns:76px 1fr;gap:16px;align-items:center;background:var(--night-2);border:1px solid var(--line);border-radius:20px;padding:18px}
+.seal{width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e9604a,#9e2414);display:grid;place-items:center;color:#ffe9c9;font:700 12px var(--body);text-align:center;line-height:1.1;box-shadow:inset 0 0 0 4px rgba(255,220,180,.35)}
+.guar>div{min-width:0}
+
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--gold);font-size:20px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:8px;font-size:15px}
+
+ .why{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.why>div{background:var(--night-2);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.why b{font-size:16.5px}
+.why span{color:var(--muted);font-size:14.5px}
+.why .best{border:2px solid rgba(243,193,90,.6);background:linear-gradient(180deg,#1a1430,#140f26)}
+.why .best b{color:var(--gold-2)}
+.believe{text-align:center;padding-block:56px;display:flex;flex-direction:column;gap:10px;align-items:center}
+.believe .script{font-family:var(--script);font-size:30px;color:var(--gold-2);line-height:1.2}
+.believe .big{font-family:var(--display);font-weight:800;font-size:clamp(26px,7.5vw,34px);line-height:1.15;text-wrap:balance}
+.ps{display:flex;flex-direction:column;gap:16px;background:var(--paper);color:var(--paper-ink);border-radius:18px;padding:20px;margin-block:20px;font-size:15.5px}
+.ps .btn{align-self:stretch}
+.free{border:1px dashed rgba(243,193,90,.5);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.free .row{display:flex;gap:8px;flex-wrap:wrap}
+.free input{flex:1 1 150px;min-width:0;font:16px var(--body);padding:12px;border-radius:12px;border:0;background:#fff;color:#1b1b1b}
+.free button{flex:1 1 auto}
+
+footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;gap:6px;text-align:center}
+
+/* sticky bar */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px max(14px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));background:rgba(9,14,32,.94);border-top:1px solid rgba(243,193,90,.35);backdrop-filter:blur(8px);display:flex;align-items:center;gap:12px;transform:translateY(110%);transition:transform .3s}
+.sticky.on{transform:none}
+.sticky .t{flex:1;min-width:0;font-size:13.5px;line-height:1.3}
+.sticky .t b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sticky .btn{padding:12px 16px;font-size:16px;flex:none}
+.reveal{opacity:1}
+</style>
+</head>
+<body>
+
+<div class="deadline" id="deadline">Последен ден за поръчки: <b>21 декември</b></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Коледа 2026 · на истински български</span>
+    <h1>Тази Коледа Дядо Коледа ще каже <em id="h-name">името на детето ти</em>. На истински български.</h1>
+    <p class="sub">Лично видео от работилницата му: името се изписва в Златната книга и пада печат „Послушно дете!“. Готово до 24 часа, без снимки на детето.</p>
+    <div class="namebox">
+      <label for="hero-name">Как се казва детето?</label>
+      <div class="row">
+        <input id="hero-name" autocomplete="off" placeholder="напр. Елена" maxlength="24">
+        <a class="btn btn-gold" href="#demo" id="hero-go">Виж как ще изглежда</a>
+      </div>
+    </div>
+    <div class="trust"><span>На български, с правилно ударение</span><span>Без снимка на детето</span><span>Проверяваме всяко видео ръчно</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="demo" style="padding-top:34px">
+    <span class="eyebrow">Пусни със звук</span>
+    <h2>Ето истинско видео: <span class="gold">„Послание за Елена“</span></h2>
+    <p class="sub">Така ще изглежда и <span class="kid-name">видеото за твоето дете</span>. Само името в книгата ще е друго.</p>
+    <div class="player">
+      <video id="vid" src="demo-elena.mp4" poster="poster.jpg" playsinline preload="metadata"></video>
+      <button class="play" id="play" type="button" aria-label="Пусни видеото със звук"><i></i>Пусни със звук</button>
+    </div>
+    <p class="note">Това е кратката версия, само с името. В пълното видео Дядо Коледа казва и възрастта, града и с какво се гордеете тази година.</p>
+    <div style="display:flex;justify-content:center;margin-top:16px"><a class="btn btn-red" href="#order">Искам такова видео · 12,98 €</a></div>
+  </section>
+
+  <section>
+    <span class="eyebrow">Защо Златната книга</span>
+    <h2>Подарък, който детето ще помни, а не просто ще отвори</h2>
+    <div class="why">
+      <div><b>Играчките се забравят</b><span>До Нова година повечето вече са в кутията. Моментът, в който Дядо Коледа те нарича по име, остава.</span></div>
+      <div><b>Видеата от чужбина не са на български</b><span>Чужд език, чужд глас, чужди имена. Детето не усеща, че говорят точно на него.</span></div>
+      <div class="best"><b>Златната книга е на български</b><span>С името на детето, града и това, с което се гордеете тази година. Всяко видео се проверява от човек.</span></div>
+    </div>
+  </section>
+
+  <section class="believe">
+    <p class="script">Децата вярват в Дядо Коледа само няколко Коледи.</p>
+    <p class="big">Тази година <span class="kid-or">твоето дете</span> още вярва.</p>
+    <p class="sub">Подарете момент, в който Дядо Коледа знае точно кое е вашето дете.</p>
+  </section>
+
+  <section id="offer">
+    <span class="eyebrow">Пълното лично видео</span>
+    <h2>Всичко, което получаваш</h2>
+    <div class="stack">
+      <div class="item"><i>1</i><div><b>Лично видео от Дядо Коледа (около 1 минута)</b><span>Казва името (или как го наричате вкъщи), възрастта, града и конкретното постижение на детето.</span></div></div>
+      <div class="item"><i>2</i><div><b>Името в Златната книга + печат „Послушно дете“</b><span>Моментът, в който детето вижда името си, е запомнящ се.</span></div></div>
+      <div class="item"><i>3</i><div><b>Бонус: писмо от Дядо Коледа (PDF)</b><span>С името на детето, за принтиране и за под елхата.</span></div></div>
+      <div class="item"><i>4</i><div><b>Бонус: сертификат „Послушно дете 2026“ (PDF)</b><span>За стената или хладилника, напомня цяла година.</span></div></div>
+      <div class="item"><i>5</i><div><b>Видеото е ваше завинаги</b><span>Сваляте го, пускате го на телевизора и го пазите за спомен.</span></div></div>
+      <div class="price"><div><strong>12,98 €</strong><br><small>еднократно · с включен ДДС</small></div><div class="compare">По-малко от една играчка, която ще бъде забравена до Нова година.</div></div>
+      <a class="btn btn-red" href="#order">Поръчай видеото<span class="kid-for"></span></a>
+    </div>
+  </section>
+
+  <section id="order" style="padding-top:10px">
+    <form id="form" novalidate>
+      <div class="steps-mini"><span>1 · Детайли</span><span>2 · Плащане</span><span>3 · Видео до 24 ч</span></div>
+      <h2>Поръчай <span class="kid-for-h">видеото</span></h2>
+      <label for="f-name">Име на детето<input id="f-name" required maxlength="24" placeholder="Димитър" autocomplete="off"></label>
+      <label for="f-nick">Галено име, ако го ползвате вкъщи <small>по желание · Дядо Коледа ще каже него</small><input id="f-nick" maxlength="24" placeholder="Митко" autocomplete="off"></label>
+      <div class="two">
+        <fieldset class="sex"><legend>Детето е</legend><div class="seg"><input type="radio" name="sex" id="sx-m" value="момче" required><label for="sx-m">Момче</label><input type="radio" name="sex" id="sx-f" value="момиче"><label for="sx-f">Момиче</label></div></fieldset>
+        <label for="f-age">Възраст<select id="f-age" required><option value="">Избери</option></select></label>
+      </div>
+      <label for="f-city">Град или село<input id="f-city" required maxlength="40" placeholder="Пазарджик"></label>
+      <label for="f-ach">С какво се гордеете тази година?<small>Едно нещо, с ваши думи. Ние ще го кажем с думите на Дядо Коледа.</small>
+        <textarea id="f-ach" required maxlength="160" placeholder="Научи се да кара колело без помощни колелца"></textarea></label>
+      <div class="chips" aria-label="Примери">
+        <button type="button">Научи буквите</button><button type="button">Помага на сестричката</button><button type="button">Тръгна на детска градина</button><button type="button">Кара колело</button>
+      </div>
+      <label for="f-mail">Имейл, на който ще получите видеото<input id="f-mail" type="email" required placeholder="ime@primer.bg" autocomplete="email"></label>
+      <label class="bump" for="f-bump"><input id="f-bump" type="checkbox"><span><b>Да, добави и братчето или сестричката (+4,99 €).</b> Дядо Коледа поздравява и второто дете в същото видео, с отделно лично послание.</span></label>
+      <div class="kid2" id="kid2" hidden>
+        <b class="kid2-h">Второто дете</b>
+        <label for="f2-name">Име<input id="f2-name" maxlength="24" placeholder="Сашо" autocomplete="off" data-req></label>
+        <label for="f2-nick">Галено име <small>по желание</small><input id="f2-nick" maxlength="24" autocomplete="off"></label>
+        <div class="two">
+          <fieldset class="sex"><legend>Детето е</legend><div class="seg"><input type="radio" name="sex2" id="sx2-m" value="момче"><label for="sx2-m">Момче</label><input type="radio" name="sex2" id="sx2-f" value="момиче"><label for="sx2-f">Момиче</label></div></fieldset>
+          <label for="f2-age">Възраст<select id="f2-age" data-req><option value="">Избери</option></select></label>
+        </div>
+        <label for="f2-ach">С какво се гордеете с него/нея?<textarea id="f2-ach" maxlength="160" placeholder="Помага в къщи" data-req></textarea></label>
+        <small style="color:#7a6550">Градът е същият като на първото дете.</small>
+      </div>
+      <div class="total"><span>Общо</span><span id="total">12,98 €</span></div>
+      <p class="err" id="err" hidden></p>
+      <button class="btn btn-red" type="submit" id="pay">Към плащане · 12,98 €</button>
+      <p style="font-size:12.5px;color:#6e5a3e;margin:8px 0 0;text-align:center">С поръчката приемате <a href="uslovia.html" target="_blank" style="color:inherit">общите условия и политиката за поверителност</a>.</p>
+      <div class="secure"><span>🔒 Сигурно плащане с карта</span><span>Apple Pay · Google Pay</span><span>Без абонамент</span></div>
+      <div class="after"><b>Какво става след плащането</b><span>1. Веднага: имейл с потвърждение.</span><span>2. До 24 часа: имейл с видеото, писмото и сертификата.</span><span>3. Нещо не е наред с името? Пишете ни и го правим наново безплатно.</span></div>
+      <div id="done" hidden></div>
+    </form>
+  </section>
+
+  <section>
+    <div class="guar">
+      <div class="seal">100%<br>ГАРАН-<br>ЦИЯ</div>
+      <div><h3 style="margin:0 0 6px;font-family:var(--display);font-size:22px">Гаранция „Усмивка“</h3><p class="sub" style="font-size:15px">Ако името е казано грешно или видеото не ви хареса, го правим наново безплатно. Ако пак не е както трябва, връщаме парите. Без въпроси.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">Въпроси от родители</span>
+    <h2>Преди да поръчате</h2>
+    <details><summary>Трябва ли снимка на детето?</summary><p>Не. Искаме само име, възраст, град и едно постижение. Не събираме снимки на деца.</p></details>
+    <details><summary>Кога ще получа видеото?</summary><p>До 24 часа по имейл, обикновено и по-бързо. Последен ден за поръчки е 21 декември, за да е готово за Коледа.</p></details>
+    <details><summary>Ще каже ли името правилно?</summary><p>Да. Затова питаме и как наричате детето вкъщи. Всяко видео се слуша и проверява от човек, преди да ви го изпратим.</p></details>
+    <details><summary>Как да го пусна на детето?</summary><p>Получавате файл, който работи на телефон, таблет и телевизор. Най-силно е на голям екран, на тъмно, до елхата.</p></details>
+    <details><summary>Мога ли да го подаря на внуче или кръщелник?</summary><p>Да. Попълвате данните на детето и вашия имейл, а после препращате видеото на родителите.</p></details>
+    <details><summary>Истински ли е Дядо Коледа?</summary><p>Видеото е създадено с изкуствен интелект, а всяко послание се пише и проверява ръчно. За детето магията е истинска.</p></details>
+    <details><summary>Какво правите с данните?</summary><p>Ползваме ги само за видеото и ги изтриваме 30 дни след доставката.</p></details>
+  </section>
+
+  <section class="ps">
+    <p><b>P.S.</b> Накратко: за 12,98 € Дядо Коледа поздравява <span class="kid-or">детето ти</span> по име, на истински български. Казва на колко години е, споменава града ви и това, с което се гордеете тази година. После вписва името в Златната книга и слага печат „Послушно дете!“. Към видеото получавате и лично писмо от Дядо Коледа и сертификат „Послушно дете 2026“. Всичко идва до 24 часа, а ако не ви хареса, връщаме парите. Последен ден за поръчки: 21 декември.</p>
+    <a class="btn btn-red" href="#order">Поръчай видеото<span class="kid-for"></span></a>
+  </section>
+
+  <section style="padding-top:10px">
+    <div class="free">
+      <b>Още не сте сигурни?</b>
+      <span class="sub" style="font-size:14.5px">Вземете безплатно кратката версия (само с името) на имейла си.</span>
+      <div class="row"><input id="free-name" placeholder="Име на детето" aria-label="Име на детето"><input id="free-mail" type="email" placeholder="Имейл" aria-label="Имейл"><button class="btn btn-gold" id="free-go" type="button">Изпрати ми я</button></div>
+      <span class="sub" id="free-msg" style="font-size:13px" hidden></span>
+    </div>
+  </section>
+<form name="order" data-netlify="true" netlify-honeypot="bot" hidden style="display:none">
+<input name="bot"><input name="ime"><input name="galeno"><input name="pol"><input name="vazrast"><input name="grad"><textarea name="gordost"></textarea><input name="email"><input name="vtoro_dete"><input name="ime2"><input name="galeno2"><input name="pol2"><input name="vazrast2"><textarea name="gordost2"></textarea><input name="suma">
+</form>
+<form name="free" data-netlify="true" hidden style="display:none"><input name="ime"><input name="email"></form>
+</main>
+
+<footer class="wrap">
+  <span><b style="color:var(--gold)">ЗЛАТНАТА КНИГА</b> · лично видео от Дядо Коледа</span>
+  <span>Видеата са създадени с изкуствен интелект. Крайни цени в евро.</span>
+  <span><a href="uslovia.html" style="color:inherit">Общи условия и поверителност</a> · <a href="mailto:zlatnatakniga.info@gmail.com" style="color:inherit">zlatnatakniga.info@gmail.com</a></span>
+</footer>
+
+<div class="sticky" id="sticky">
+  <div class="t"><b id="st-title">Видео от Дядо Коледа</b><span class="sub" id="st-dead">Поръчки до 21 декември</span></div>
+  <a class="btn btn-red" href="#order">12,98 € · Поръчай</a>
+</div>
+
+<script>
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* snow */
+  const c = document.getElementById('snow'), x = c.getContext('2d'); let W, H; const F = [];
+  function sz(){ W = c.width = innerWidth*devicePixelRatio; H = c.height = innerHeight*devicePixelRatio; }
+  sz(); addEventListener('resize', sz);
+  for (let i = 0; i < (reduce ? 35 : 90); i++) F.push({x:Math.random(), y:Math.random(), r:.6+Math.random()*2.2, v:.15+Math.random()*.5, d:Math.random()*6});
+  function snow(t){ x.clearRect(0,0,W,H); x.fillStyle = '#fff';
+    F.forEach(f => { if(!reduce){ f.y += f.v*.0011; f.x += Math.sin(t*.0006+f.d)*.0003; if(f.y>1.02){f.y=-.02; f.x=Math.random();} }
+      x.globalAlpha = .25 + f.r/5; x.beginPath(); x.arc(f.x*W, f.y*H, f.r*devicePixelRatio, 0, 7); x.fill(); });
+    if(!reduce) requestAnimationFrame(snow); }
+  requestAnimationFrame(snow);
+
+  /* real deadline: 21 Dec 2026, 23:59 Sofia (UTC+2) */
+  const end = new Date('2026-12-21T23:59:00+02:00');
+  function dl(){ const ms = end - new Date(); const el = document.getElementById('deadline'), st = document.getElementById('st-dead');
+    if (ms <= 0){ el.textContent = 'Поръчките за Коледа 2026 са затворени.'; st.textContent = 'Поръчките са затворени'; return; }
+    const d = Math.floor(ms/864e5), h = Math.floor(ms%864e5/36e5);
+    el.innerHTML = 'Остават <b>' + d + ' дни и ' + h + ' ч</b> за поръчки за Коледа · до 21 декември';
+    st.textContent = 'Остават ' + d + ' дни за поръчки'; }
+  dl(); setInterval(dl, 60000);
+
+  /* personalisation: the name typed anywhere flows through the page */
+  const heroName = document.getElementById('hero-name'), fName = document.getElementById('f-name');
+  const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+  function setName(n){ n = cap(n.trim());
+    document.getElementById('h-name').textContent = n || 'името на детето ти';
+    document.querySelectorAll('.kid-name').forEach(e => e.textContent = n ? 'видеото за ' + n : 'видеото за твоето дете');
+    document.querySelectorAll('.kid-for').forEach(e => e.textContent = n ? 'за ' + n : '');
+    document.querySelectorAll('.kid-or').forEach(e => e.textContent = n || (e.closest('.ps') ? 'детето ти' : 'твоето дете'));
+    document.querySelectorAll('.kid-for-h').forEach(e => e.textContent = n ? 'видеото за ' + n : 'видеото');
+    document.getElementById('st-title').textContent = n ? 'Видеото за ' + n : 'Видео от Дядо Коледа';
+    try { sessionStorage.setItem('kid', n); } catch(e){} }
+  heroName.addEventListener('input', () => { setName(heroName.value); if (fName.value === '' || fName.dataset.auto) { fName.value = cap(heroName.value.trim()); fName.dataset.auto = '1'; } });
+  fName.addEventListener('input', () => { delete fName.dataset.auto; setName(fName.value); });
+  heroName.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); document.getElementById('demo').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); } });
+  try { const k = sessionStorage.getItem('kid'); if (k){ heroName.value = k; fName.value = k; setName(k); } } catch(e){}
+
+  /* video */
+  const v = document.getElementById('vid'), pb = document.getElementById('play');
+  pb.addEventListener('click', () => { v.muted = false; v.controls = true; v.play().catch(()=>{}); pb.hidden = true; pb.style.display = 'none'; });
+  v.addEventListener('ended', () => { v.controls = false; pb.hidden = false; pb.lastChild.textContent = 'Пусни отново'; });
+
+  /* ages */
+  const age = document.getElementById('f-age');
+  const AGES = ['1 година','2 години','3 години','4 години','5 години','6 години','7 години','8 години','9 години','10 години','11 години','12 години'];
+  [age, document.getElementById('f2-age')].forEach(sel => AGES.forEach((t,i) => { const o = document.createElement('option'); o.value = i+1; o.textContent = t; sel.appendChild(o); }));
+
+  /* achievement chips */
+  const ach = document.getElementById('f-ach');
+  document.querySelectorAll('.chips button').forEach(b => b.addEventListener('click', () => { ach.value = b.textContent; ach.focus(); }));
+
+  /* price */
+  const PAY_LINK_1 = '', PAY_LINK_2 = ''; /* Stripe Payment Links */
+  const bump = document.getElementById('f-bump'), tot = document.getElementById('total'), pay = document.getElementById('pay');
+  function price(){ const p = bump.checked ? '17,97 €' : '12,98 €'; tot.textContent = p; pay.textContent = 'Към плащане · ' + p; }
+  bump.addEventListener('change', () => { price(); const k2 = document.getElementById('kid2'); k2.hidden = !bump.checked; if (bump.checked) document.getElementById('f2-name').focus(); });
+
+  /* submit */
+  document.getElementById('form').addEventListener('submit', e => { e.preventDefault();
+    const err = document.getElementById('err'), done = document.getElementById('done');
+    let miss = [...e.target.querySelectorAll('input[required]:not([type=radio]),select[required],textarea[required]')].filter(i => !i.value.trim());
+    if (!e.target.querySelector('input[name=sex]:checked')) miss.push(document.getElementById('sx-m'));
+    if (bump.checked) {
+      miss = miss.concat([...document.querySelectorAll('#kid2 [data-req]')].filter(i => !i.value.trim()));
+      if (!e.target.querySelector('input[name=sex2]:checked')) miss.push(document.getElementById('sx2-m'));
+    }
+    miss = miss.sort((a, b) => a.compareDocumentPosition(b) & 2 ? 1 : -1);
+    const mail = document.getElementById('f-mail');
+    if (miss.length){ err.hidden = false; let lab = miss[0].type === 'radio' ? 'Детето е' : miss[0].closest('label').firstChild.textContent.trim(); if (miss[0].closest('#kid2')) lab = 'Второто дете: ' + lab; err.textContent = 'Попълнете полето „' + lab + '“.'; miss[0].focus(); return; }
+    if (!/^\S+@\S+\.\S+$/.test(mail.value)){ err.hidden = false; err.textContent = 'Имейлът изглежда непълен. Проверете го, за да получите видеото.'; mail.focus(); return; }
+    err.hidden = true;
+    const v = id => (document.getElementById(id)||{}).value || '';
+    const two = bump.checked;
+    const data = { 'form-name':'order', ime:v('f-name'), galeno:v('f-nick'), pol:(e.target.querySelector('input[name=sex]:checked')||{}).value||'', vazrast:v('f-age'), grad:v('f-city'), gordost:v('f-ach'), email:mail.value, vtoro_dete: two?'да':'не', ime2: two?v('f2-name'):'', galeno2: two?v('f2-nick'):'', pol2: two?((e.target.querySelector('input[name=sex2]:checked')||{}).value||''):'', vazrast2: two?v('f2-age'):'', gordost2: two?v('f2-ach'):'', suma: two?'17,97':'12,98' };
+    pay.disabled = true; pay.textContent = 'Момент…';
+    const link = two ? PAY_LINK_2 : PAY_LINK_1;
+    fetch('/', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(data).toString() })
+      .catch(()=>{})
+      .finally(() => {
+        if (link) { location.href = link + (link.includes('?')?'&':'?') + 'prefilled_email=' + encodeURIComponent(mail.value); return; }
+        pay.disabled = false; price(); done.hidden = false;
+        done.textContent = 'Благодарим! Поръчката за ' + data.ime + ' е записана. До няколко часа ще получите имейл с линк за сигурно плащане. Видеото идва до 24 часа след плащането.';
+      }); });
+
+  /* free version */
+  document.getElementById('free-go').addEventListener('click', () => { const m = document.getElementById('free-msg'); m.hidden = false;
+    const fm = document.getElementById('free-mail').value;
+    if (!/^\S+@\S+\.\S+$/.test(fm)) { m.textContent = 'Напишете валиден имейл.'; return; }
+    fetch('/', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams({'form-name':'free', ime:document.getElementById('free-name').value, email:fm}).toString() }).catch(()=>{});
+    m.textContent = 'Готово! Ще получите кратката версия на имейла си до 24 часа.'; });
+
+  /* sticky bar after the hero, hidden while the form is on screen */
+  const sticky = document.getElementById('sticky'), form = document.getElementById('form');
+  let formVisible = false;
+  new IntersectionObserver(es => { formVisible = es[0].isIntersecting; upd(); }).observe(form);
+  function upd(){ sticky.classList.toggle('on', scrollY > innerHeight*0.7 && !formVisible); }
+  addEventListener('scroll', upd, {passive:true});
+})();
+</script>
+</body>
+</html>

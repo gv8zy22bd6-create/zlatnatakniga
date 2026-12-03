@@ -109,6 +109,7 @@ fieldset.sex legend{font-weight:600;font-size:14px;padding:0;margin-bottom:5px}
 .bump{display:flex;gap:12px;align-items:flex-start;border:2px dashed var(--red);background:#fff1e6;border-radius:14px;padding:13px;font-weight:400 !important;cursor:pointer;flex-direction:row !important}
 .bump input{width:24px;height:24px;margin-top:2px;flex:none;accent-color:var(--red)}
 .bump b{color:#a12a18}
+.examples{display:grid;grid-template-columns:1.41fr 1fr;align-items:start;gap:10px;margin:14px 0 4px}.examples figure{margin:0}.examples img{width:100%;display:block;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.35)}.examples figcaption{font-size:12.5px;color:#c9c1b2;text-align:center;margin-top:6px}.print-note{font-size:13px;color:#c9c1b2;text-align:center;margin:6px 0 10px}.zr{margin-top:14px;border:2px dashed #f3c15a;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px;background:rgba(243,193,90,.08);text-align:center}.zr b{color:#f3c15a;font-size:17px}.zr span{font-size:14.5px;color:#e9e3d6;line-height:1.5}
 .kid2{display:flex;flex-direction:column;gap:12px;border-left:3px solid var(--red);padding-left:12px}
 .kid2-h{font-family:var(--display);font-size:19px;color:#5a160f}
 .total{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:19px;font-variant-numeric:tabular-nums}
@@ -165,7 +166,7 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
   <div class="wrap">
     <span class="eyebrow">Коледа 2026 · на истински български</span>
     <h1>Тази Коледа Дядо Коледа ще каже <em id="h-name">името на детето ти</em>. На истински български.</h1>
-    <p class="sub">Лично видео от работилницата му: името се изписва в Златната книга и пада печат „Послушно дете!“. Готово до 24 часа, без снимки на детето.</p>
+    <p class="sub">Лично видео от работилницата му: името се изписва в Златната книга и пада печат „Послушно дете!“. Готово до 24 часа, без нужда от снимка.</p>
     <div class="namebox">
       <label for="hero-name">Как се казва детето?</label>
       <div class="row">
@@ -173,20 +174,20 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
         <a class="btn btn-gold" href="#demo" id="hero-go">Виж как ще изглежда</a>
       </div>
     </div>
-    <div class="trust"><span>На български, с правилно ударение</span><span>Без снимка на детето</span><span>Проверяваме всяко видео ръчно</span></div>
+    <div class="trust"><span>На български, с правилно ударение</span><span>Снимка на детето по желание</span><span>Проверяваме всяко видео ръчно</span></div>
   </div>
 </header>
 
 <main class="wrap">
   <section id="demo" style="padding-top:34px">
     <span class="eyebrow">Пусни със звук</span>
-    <h2>Ето истинско видео: <span class="gold">„Послание за Елена“</span></h2>
-    <p class="sub">Така ще изглежда и <span class="kid-name">видеото за твоето дете</span>. Само името в книгата ще е друго.</p>
+    <h2>Ето истинско видео: <span class="gold">„Послание за Митко“</span></h2>
+    <p class="sub">Митко, 5 години, Пловдив, научи се да кара колело. Така ще изглежда и <span class="kid-name">видеото за твоето дете</span>, с неговите данни.</p>
     <div class="player">
-      <video id="vid" src="demo-elena.mp4" poster="poster.jpg" playsinline preload="metadata"></video>
+      <video id="vid" src="demo-mitko.mp4" poster="poster-mitko.jpg" playsinline preload="metadata"></video>
       <button class="play" id="play" type="button" aria-label="Пусни видеото със звук"><i></i>Пусни със звук</button>
     </div>
-    <p class="note">Това е кратката версия, само с името. В пълното видео Дядо Коледа казва и възрастта, града и с какво се гордеете тази година.</p>
+    <p class="note">Това е пълното видео: Дядо Коледа казва името, възрастта, града и постижението, а името се изписва в Златната книга.</p>
     <div style="display:flex;justify-content:center;margin-top:16px"><a class="btn btn-red" href="#order">Искам такова видео · 12,98 €</a></div>
   </section>
 
@@ -214,9 +215,13 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
       <div class="item"><i>2</i><div><b>Името в Златната книга + печат „Послушно дете“</b><span>Моментът, в който детето вижда името си, е запомнящ се.</span></div></div>
       <div class="item"><i>3</i><div><b>Бонус: писмо от Дядо Коледа (PDF)</b><span>С името на детето, за принтиране и за под елхата.</span></div></div>
       <div class="item"><i>4</i><div><b>Бонус: сертификат „Послушно дете 2026“ (PDF)</b><span>За стената или хладилника, напомня цяла година.</span></div></div>
-      <div class="item"><i>5</i><div><b>Видеото е ваше завинаги</b><span>Сваляте го, пускате го на телевизора и го пазите за спомен.</span></div></div>
+      <div class="item"><i>5</i><div><b>По желание: снимката на детето (+3 €)</b><span>В златна рамка върху сертификата и писмото. Става истински семеен документ.</span></div></div>
+      <div class="item"><i>6</i><div><b>Видеото е ваше завинаги</b><span>Сваляте го, пускате го на телевизора и го пазите за спомен.</span></div></div>
+      <div class="examples"><figure><img src="primer-sertifikat.jpg" alt="Пример: сертификат „Послушно дете 2026“ със снимка" loading="lazy"><figcaption>Сертификат (пример със снимка)</figcaption></figure><figure><img src="primer-pismo.jpg" alt="Пример: писмо от Дядо Коледа" loading="lazy"><figcaption>Писмо от Дядо Коледа (пример)</figcaption></figure></div>
+      <p class="print-note">Готови за печат в A4, остри и при ламиниране или в рамка.</p>
       <div class="price"><div><strong>12,98 €</strong><br><small>еднократно · с включен ДДС</small></div><div class="compare">По-малко от една играчка, която ще бъде забравена до Нова година.</div></div>
       <a class="btn btn-red" href="#order">Поръчай видеото<span class="kid-for"></span></a>
+      <div class="zr"><b>🛡️ Гаранция „Усмивка“: 0 риск за вас</b><span>Ако видеото не ви хареса, пишете ни до 7 дни. Поправяме го безплатно или ви връщаме парите изцяло, без въпроси.</span></div>
     </div>
   </section>
 
@@ -237,7 +242,7 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
         <button type="button">Научи буквите</button><button type="button">Помага на сестричката</button><button type="button">Тръгна на детска градина</button><button type="button">Кара колело</button>
       </div>
       <label for="f-mail">Имейл, на който ще получите видеото<input id="f-mail" type="email" required placeholder="ime@primer.bg" autocomplete="email"></label>
-      <label class="bump" for="f-bump"><input id="f-bump" type="checkbox"><span><b>Да, добави и братчето или сестричката (+4,99 €).</b> Дядо Коледа поздравява и второто дете в същото видео, с отделно лично послание.</span></label>
+      <label class="bump" for="f-bump"><input id="f-bump" type="checkbox"><span><b>Да, добави и братчето или сестричката (+4,99 €).</b> Второто дете получава свое лично видео, писмо и сертификат.</span></label>
       <div class="kid2" id="kid2" hidden>
         <b class="kid2-h">Второто дете</b>
         <label for="f2-name">Име<input id="f2-name" maxlength="24" placeholder="Сашо" autocomplete="off" data-req></label>
@@ -248,6 +253,11 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
         </div>
         <label for="f2-ach">С какво се гордеете с него/нея?<textarea id="f2-ach" maxlength="160" placeholder="Помага в къщи" data-req></textarea></label>
         <small style="color:#7a6550">Градът е същият като на първото дете.</small>
+      </div>
+      <label class="bump" for="f-photo-on"><input id="f-photo-on" type="checkbox"><span><b>Добави снимката на детето (+3 €).</b> В златна рамка върху сертификата и писмото. Снимката е само за това и се изтрива до 30 дни.</span></label>
+      <div class="kid2" id="photo-box" hidden>
+        <label for="f-photo">Снимка на детето <small>лицето да се вижда ясно, до 8 MB</small><input id="f-photo" type="file" accept="image/*"></label>
+        <label for="f2-photo" id="f2-photo-l" hidden>Снимка на второто дете <small>по желание</small><input id="f2-photo" type="file" accept="image/*"></label>
       </div>
       <div class="total"><span>Общо</span><span id="total">12,98 €</span></div>
       <p class="err" id="err" hidden></p>
@@ -269,7 +279,8 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
   <section>
     <span class="eyebrow">Въпроси от родители</span>
     <h2>Преди да поръчате</h2>
-    <details><summary>Трябва ли снимка на детето?</summary><p>Не. Искаме само име, възраст, град и едно постижение. Не събираме снимки на деца.</p></details>
+    <details><summary>Трябва ли снимка на детето?</summary><p>Не. Снимката е по желание (+3 €): слагаме я в златна рамка на сертификата и писмото. Във видеото не се използва. Снимката се изтрива до 30 дни след доставката.</p></details>
+    <details><summary>Как да отпечатам сертификата и писмото?</summary><p>Получавате ги в PDF, формат A4, готови за печат. Отпечатайте в реален размер (100%), цветно, на най-високо качество. Сертификат: матова хартия 250 г/м², после рамка A4 или матово ламиниране (в копирен център е около 1–2 €). Писмо: кремава хартия, сгънато в плик до елхата сутринта на 25-ти.</p></details>
     <details><summary>Кога ще получа видеото?</summary><p>До 24 часа по имейл, обикновено и по-бързо. Последен ден за поръчки е 21 декември, за да е готово за Коледа.</p></details>
     <details><summary>Ще каже ли името правилно?</summary><p>Да. Затова питаме и как наричате детето вкъщи. Всяко видео се слуша и проверява от човек, преди да ви го изпратим.</p></details>
     <details><summary>Как да го пусна на детето?</summary><p>Получавате файл, който работи на телефон, таблет и телевизор. Най-силно е на голям екран, на тъмно, до елхата.</p></details>
@@ -291,8 +302,8 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
       <span class="sub" id="free-msg" style="font-size:13px" hidden></span>
     </div>
   </section>
-<form name="order" data-netlify="true" netlify-honeypot="bot" hidden style="display:none">
-<input name="bot"><input name="poruchka"><input name="ime"><input name="galeno"><input name="pol"><input name="vazrast"><input name="grad"><textarea name="gordost"></textarea><input name="email"><input name="vtoro_dete"><input name="ime2"><input name="galeno2"><input name="pol2"><input name="vazrast2"><textarea name="gordost2"></textarea><input name="suma">
+<form name="order" data-netlify="true" netlify-honeypot="bot" enctype="multipart/form-data" hidden style="display:none">
+<input name="bot"><input name="poruchka"><input name="ime"><input name="galeno"><input name="pol"><input name="vazrast"><input name="grad"><textarea name="gordost"></textarea><input name="email"><input name="vtoro_dete"><input name="ime2"><input name="galeno2"><input name="pol2"><input name="vazrast2"><textarea name="gordost2"></textarea><input name="suma"><input name="snimka_dop"><input type="file" name="snimka"><input type="file" name="snimka2">
 </form>
 <form name="free" data-netlify="true" hidden style="display:none"><input name="ime"><input name="email"></form>
 </main>
@@ -362,15 +373,18 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
   document.querySelectorAll('.chips button').forEach(b => b.addEventListener('click', () => { ach.value = b.textContent; ach.focus(); }));
 
   /* price */
-  const PAY_LINK_1 = 'https://buy.stripe.com/dRmfZg2C8cD49NI37MfrW00', PAY_LINK_2 = 'https://buy.stripe.com/00w7sKekQ8mO1hc9wafrW01'; /* Stripe Payment Links */
+  const PAY_LINK_1 = 'https://buy.stripe.com/dRmfZg2C8cD49NI37MfrW00', PAY_LINK_2 = 'https://buy.stripe.com/00w7sKekQ8mO1hc9wafrW01', PAY_LINK_1F = 'https://buy.stripe.com/cNi8wO2C8bz07FA9wafrW02', PAY_LINK_2F = 'https://buy.stripe.com/3cIcN46So1Yqf82dMqfrW03';
+  const phOn = document.getElementById('f-photo-on'), phBox = document.getElementById('photo-box'), ph1 = document.getElementById('f-photo'), ph2 = document.getElementById('f2-photo'); /* Stripe Payment Links */
   const bump = document.getElementById('f-bump'), tot = document.getElementById('total'), pay = document.getElementById('pay');
-  function price(){ const p = bump.checked ? '17,97 €' : '12,98 €'; tot.textContent = p; pay.textContent = 'Към плащане · ' + p; }
+  function price(){ const f = phOn.checked; const p = bump.checked ? (f ? '20,97 €' : '17,97 €') : (f ? '15,98 €' : '12,98 €'); tot.textContent = p; pay.textContent = 'Към плащане · ' + p; document.getElementById('f2-photo-l').hidden = !bump.checked; }
+  phOn.addEventListener('change', () => { phBox.hidden = !phOn.checked; price(); });
   bump.addEventListener('change', () => { price(); const k2 = document.getElementById('kid2'); k2.hidden = !bump.checked; if (bump.checked) document.getElementById('f2-name').focus(); });
 
   /* submit */
   document.getElementById('form').addEventListener('submit', e => { e.preventDefault();
     const err = document.getElementById('err'), done = document.getElementById('done');
     let miss = [...e.target.querySelectorAll('input[required]:not([type=radio]),select[required],textarea[required]')].filter(i => !i.value.trim());
+    if (phOn.checked && !ph1.files[0]) miss.push(ph1);
     if (!e.target.querySelector('input[name=sex]:checked')) miss.push(document.getElementById('sx-m'));
     if (bump.checked) {
       miss = miss.concat([...document.querySelectorAll('#kid2 [data-req]')].filter(i => !i.value.trim()));
@@ -386,8 +400,11 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
     const oid = 'ZK' + Date.now().toString(36).toUpperCase();
     const data = { 'form-name':'order', poruchka:oid, ime:v('f-name'), galeno:v('f-nick'), pol:(e.target.querySelector('input[name=sex]:checked')||{}).value||'', vazrast:v('f-age'), grad:v('f-city'), gordost:v('f-ach'), email:mail.value, vtoro_dete: two?'да':'не', ime2: two?v('f2-name'):'', galeno2: two?v('f2-nick'):'', pol2: two?((e.target.querySelector('input[name=sex2]:checked')||{}).value||''):'', vazrast2: two?v('f2-age'):'', gordost2: two?v('f2-ach'):'', suma: two?'17,97':'12,98' };
     pay.disabled = true; pay.textContent = 'Момент…';
-    const link = two ? PAY_LINK_2 : PAY_LINK_1;
-    fetch('/', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(data).toString() })
+    const f = phOn.checked; data.snimka_dop = f ? 'да' : 'не'; data.suma = two ? (f ? '20,97' : '17,97') : (f ? '15,98' : '12,98');
+    const link = two ? (f ? PAY_LINK_2F : PAY_LINK_2) : (f ? PAY_LINK_1F : PAY_LINK_1);
+    const fd = new FormData(); Object.entries(data).forEach(([k,v]) => fd.append(k, v));
+    if (f && ph1.files[0]) fd.append('snimka', ph1.files[0]); if (f && two && ph2.files[0]) fd.append('snimka2', ph2.files[0]);
+    fetch('/', { method:'POST', body:fd })
       .catch(()=>{})
       .finally(() => {
         if (link) { try{localStorage.setItem('zk_last',JSON.stringify({ime:data.ime,ime2:data.ime2,oid}))}catch(e){}

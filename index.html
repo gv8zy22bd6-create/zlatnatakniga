@@ -292,7 +292,7 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
     </div>
   </section>
 <form name="order" data-netlify="true" netlify-honeypot="bot" hidden style="display:none">
-<input name="bot"><input name="ime"><input name="galeno"><input name="pol"><input name="vazrast"><input name="grad"><textarea name="gordost"></textarea><input name="email"><input name="vtoro_dete"><input name="ime2"><input name="galeno2"><input name="pol2"><input name="vazrast2"><textarea name="gordost2"></textarea><input name="suma">
+<input name="bot"><input name="poruchka"><input name="ime"><input name="galeno"><input name="pol"><input name="vazrast"><input name="grad"><textarea name="gordost"></textarea><input name="email"><input name="vtoro_dete"><input name="ime2"><input name="galeno2"><input name="pol2"><input name="vazrast2"><textarea name="gordost2"></textarea><input name="suma">
 </form>
 <form name="free" data-netlify="true" hidden style="display:none"><input name="ime"><input name="email"></form>
 </main>
@@ -362,7 +362,7 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
   document.querySelectorAll('.chips button').forEach(b => b.addEventListener('click', () => { ach.value = b.textContent; ach.focus(); }));
 
   /* price */
-  const PAY_LINK_1 = '', PAY_LINK_2 = ''; /* Stripe Payment Links */
+  const PAY_LINK_1 = 'https://buy.stripe.com/dRmfZg2C8cD49NI37MfrW00', PAY_LINK_2 = 'https://buy.stripe.com/00w7sKekQ8mO1hc9wafrW01'; /* Stripe Payment Links */
   const bump = document.getElementById('f-bump'), tot = document.getElementById('total'), pay = document.getElementById('pay');
   function price(){ const p = bump.checked ? '17,97 €' : '12,98 €'; tot.textContent = p; pay.textContent = 'Към плащане · ' + p; }
   bump.addEventListener('change', () => { price(); const k2 = document.getElementById('kid2'); k2.hidden = !bump.checked; if (bump.checked) document.getElementById('f2-name').focus(); });
@@ -383,13 +383,15 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
     err.hidden = true;
     const v = id => (document.getElementById(id)||{}).value || '';
     const two = bump.checked;
-    const data = { 'form-name':'order', ime:v('f-name'), galeno:v('f-nick'), pol:(e.target.querySelector('input[name=sex]:checked')||{}).value||'', vazrast:v('f-age'), grad:v('f-city'), gordost:v('f-ach'), email:mail.value, vtoro_dete: two?'да':'не', ime2: two?v('f2-name'):'', galeno2: two?v('f2-nick'):'', pol2: two?((e.target.querySelector('input[name=sex2]:checked')||{}).value||''):'', vazrast2: two?v('f2-age'):'', gordost2: two?v('f2-ach'):'', suma: two?'17,97':'12,98' };
+    const oid = 'ZK' + Date.now().toString(36).toUpperCase();
+    const data = { 'form-name':'order', poruchka:oid, ime:v('f-name'), galeno:v('f-nick'), pol:(e.target.querySelector('input[name=sex]:checked')||{}).value||'', vazrast:v('f-age'), grad:v('f-city'), gordost:v('f-ach'), email:mail.value, vtoro_dete: two?'да':'не', ime2: two?v('f2-name'):'', galeno2: two?v('f2-nick'):'', pol2: two?((e.target.querySelector('input[name=sex2]:checked')||{}).value||''):'', vazrast2: two?v('f2-age'):'', gordost2: two?v('f2-ach'):'', suma: two?'17,97':'12,98' };
     pay.disabled = true; pay.textContent = 'Момент…';
     const link = two ? PAY_LINK_2 : PAY_LINK_1;
     fetch('/', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(data).toString() })
       .catch(()=>{})
       .finally(() => {
-        if (link) { location.href = link + (link.includes('?')?'&':'?') + 'prefilled_email=' + encodeURIComponent(mail.value); return; }
+        if (link) { try{localStorage.setItem('zk_last',JSON.stringify({ime:data.ime,ime2:data.ime2,oid}))}catch(e){}
+          location.href = link + '?prefilled_email=' + encodeURIComponent(mail.value) + '&client_reference_id=' + oid + '&locale=bg'; return; }
         pay.disabled = false; price(); done.hidden = false;
         done.textContent = 'Благодарим! Поръчката за ' + data.ime + ' е записана. До няколко часа ще получите имейл с линк за сигурно плащане. Видеото идва до 24 часа след плащането.';
       }); });

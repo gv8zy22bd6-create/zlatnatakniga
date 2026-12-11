@@ -8,6 +8,10 @@
 <meta property="og:description" content="Дядо Коледа казва името на детето ви. На истински български.">
 <meta property="og:image" content="https://zlatnatakniga.netlify.app/poster.jpg">
 <meta name="theme-color" content="#0b1433">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://zlatnatakniga.netlify.app/">
 <style>html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Златната книга</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -151,6 +155,12 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
 /* sticky bar */
 .sticky{position:fixed;left:0;right:0;top:0;z-index:5;padding:calc(10px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) 10px max(14px,env(safe-area-inset-left,0px));background:rgba(9,14,32,.94);border-bottom:1px solid rgba(243,193,90,.35);backdrop-filter:blur(8px);display:flex;align-items:center;gap:12px;transform:translateY(-110%);transition:transform .3s;box-shadow:0 6px 20px rgba(0,0,0,.35)}
 .lat{font-size:13px;color:#f3c15a;margin:6px 0 0}
+.bookprev{margin-top:16px;text-align:center}
+.bookprev .bp-cap{font-family:var(--display);font-size:19px;line-height:1.3;margin:0 0 10px;color:var(--ink)}
+.bookprev .bp-cap b{color:var(--gold)}
+.bookprev canvas{display:block;width:100%;max-width:420px;height:auto;margin:0 auto;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 0 1px rgba(243,193,90,.35)}
+.bookprev .bp-sub{font-size:14px;color:var(--muted);margin:10px 0 0}
+.namebox .need{outline:3px solid var(--red)}
 .sticky.on{transform:none}
 .sticky .t{flex:1;min-width:0;font-size:13.5px;line-height:1.3}
 .sticky .t b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -172,9 +182,14 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
       <label for="hero-name">Как се казва детето?</label>
       <div class="row">
         <input id="hero-name" autocomplete="off" placeholder="напр. Митко" maxlength="24">
-        <a class="btn btn-gold" href="#demo" id="hero-go">Виж как ще изглежда</a>
+        <a class="btn btn-gold" href="#bookprev" id="hero-go">Виж името в книгата</a>
       </div>
       <p class="lat" id="lat1" hidden>Моля, напишете името на кирилица, за да го изпише Дядо Коледа правилно.</p>
+    </div>
+    <div class="bookprev" id="bookprev" hidden>
+      <p class="bp-cap">📖 Ето как ще изглежда <b id="bp-name"></b> в Златната книга.</p>
+      <canvas id="book" width="1080" height="1120" role="img" aria-label="Името на детето, изписано в Златната книга"></canvas>
+      <p class="bp-sub">В пълното видео Дядо Коледа изписва името със златно перо и го казва на глас. Вижте пример отдолу ↓</p>
     </div>
     <div class="trust"><span>На български, с правилно ударение</span><span>Снимка на детето по желание</span><span>Проверяваме всяко видео ръчно</span></div>
   </div>
@@ -182,11 +197,11 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
 
 <main class="wrap">
   <section id="demo" style="padding-top:34px">
-    <span class="eyebrow">Пусни със звук</span>
-    <h2>Ето истинско видео: <span class="gold">„Послание за Митко“</span></h2>
-    <p class="sub">Митко, 5 години, Пловдив, научи се да кара колело. Така ще изглежда и <span class="kid-name">видеото за твоето дете</span>, с неговите данни.</p>
+    <span class="eyebrow">🎬 Пример · пусни със звук</span>
+    <h2>А така звучи пълното видео: <span class="gold">„Послание за Митко“</span></h2>
+    <p class="sub">Това е <b>пример за Митко</b> (5 г., Пловдив). Във вашето видео Дядо Коледа ще каже <b class="kid-say">името на вашето дете</b>, възрастта, града и с какво се гордеете. Изработваме го до 24 часа след поръчката.</p>
     <div class="player">
-      <video id="vid" src="demo-mitko.mp4" poster="poster-mitko.jpg" playsinline preload="metadata"></video>
+      <video id="vid" src="demo-mitko.mp4" poster="poster-mitko.jpg" playsinline preload="none"></video>
       <button class="play" id="play" type="button" aria-label="Пусни видеото със звук"><i></i>Пусни със звук</button>
     </div>
     <p class="note">Това е пълното видео: Дядо Коледа казва името, възрастта, града и постижението, а името се изписва в Златната книга.</p>
@@ -355,13 +370,53 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
     document.querySelectorAll('.kid-name').forEach(e => e.textContent = n ? 'видеото за ' + n : 'видеото за твоето дете');
     document.querySelectorAll('.kid-for').forEach(e => e.textContent = n ? 'за ' + n : '');
     document.querySelectorAll('.kid-or').forEach(e => e.textContent = n || (e.closest('.ps') ? 'детето ти' : 'твоето дете'));
+    document.querySelectorAll('.kid-say').forEach(e => e.textContent = n || 'името на вашето дете');
     document.querySelectorAll('.kid-for-h').forEach(e => e.textContent = n ? 'видеото за ' + n : 'видеото');
     document.getElementById('st-title').textContent = n ? 'Видеото за ' + n : 'Видео от Дядо Коледа';
     try { sessionStorage.setItem('kid', n); } catch(e){} }
   fName.addEventListener('input', () => { try{ latHint(); }catch(e){} });
   heroName.addEventListener('input', () => { setName(heroName.value); if (fName.value === '' || fName.dataset.auto) { fName.value = cap(heroName.value.trim()); fName.dataset.auto = '1'; } latHint(); });
   fName.addEventListener('input', () => { delete fName.dataset.auto; setName(fName.value); });
-  heroName.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); document.getElementById('demo').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); } });
+  heroName.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); showBook(); } });
+  document.getElementById('hero-go').addEventListener('click', e => { e.preventDefault(); showBook(); });
+  heroName.addEventListener('input', () => { heroName.classList.remove('need'); if (!document.getElementById('bookprev').hidden) { clearTimeout(window._bt); window._bt = setTimeout(drawBook, 120); } });
+
+  /* instant preview: the child's name written on the right page of the Golden Book.
+     Page quad in kniga-prazna.jpg (540x960): TL, TR, BR, BL; flat page is 600x800. Each element
+     is drawn with the local affine of the page homography at its centre, so it lies on the paper. */
+  const bookImg = new Image(); bookImg.src = 'kniga-prazna.jpg';
+  const Q = [[293,461],[489,511],[393,761],[154,697]], CROP = 300, S = 2;
+  const Hm = (() => { const [[x0,y0],[x1,y1],[x2,y2],[x3,y3]] = Q;
+    const dx1=x1-x2, dx2=x3-x2, dx3=x0-x1+x2-x3, dy1=y1-y2, dy2=y3-y2, dy3=y0-y1+y2-y3, den=dx1*dy2-dx2*dy1;
+    const g=(dx3*dy2-dx2*dy3)/den, h=(dx1*dy3-dx3*dy1)/den;
+    return {a:x1-x0+g*x1, b:x3-x0+h*x3, c:x0, d:y1-y0+g*y1, e:y3-y0+h*y3, f:y0, g, h}; })();
+  function pt(U,V){ const u=U/600, v=V/800, w=Hm.g*u+Hm.h*v+1; return [(Hm.a*u+Hm.b*v+Hm.c)/w, (Hm.d*u+Hm.e*v+Hm.f)/w]; }
+  function onPage(ctx, U, V){ const p=pt(U,V), px=pt(U+1,V), py=pt(U,V+1);
+    const a=px[0]-p[0], b=px[1]-p[1], c=py[0]-p[0], d=py[1]-p[1];
+    ctx.setTransform(S*a, S*b, S*c, S*d, S*(p[0]-a*U-c*V), S*(p[1]-CROP-b*U-d*V)); }
+  function fit(ctx, txt, max, size, font){ do { ctx.font = font.replace('{}', size); size -= 2; } while (ctx.measureText(txt).width > max && size > 20); }
+  function drawBook(){ const cv = document.getElementById('book'), ctx = cv.getContext('2d');
+    const n = cap(heroName.value.trim()); document.getElementById('bp-name').textContent = n;
+    ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height);
+    if (bookImg.complete && bookImg.naturalWidth) ctx.drawImage(bookImg, 0, CROP, 540, 560, 0, 0, cv.width, cv.height);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    onPage(ctx, 300, 95); ctx.font = 'italic 700 46px "Playfair Display", Georgia, serif'; ctx.fillStyle = 'rgba(92,60,22,.85)'; ctx.fillText('Коледа 2026', 300, 95);
+    onPage(ctx, 300, 175); ctx.font = '34px "Marck Script", cursive'; ctx.fillStyle = 'rgba(92,60,22,.75)'; ctx.fillText('Послушни деца', 300, 175);
+    onPage(ctx, 300, 330); fit(ctx, n, 500, 150, 'italic 800 {}px "Playfair Display", Georgia, serif');
+    const gr = ctx.createLinearGradient(0, 260, 0, 400); gr.addColorStop(0, '#b8862a'); gr.addColorStop(.5, '#7a5210'); gr.addColorStop(1, '#a8781f');
+    ctx.fillStyle = 'rgba(60,35,5,.25)'; ctx.fillText(n, 303, 334); ctx.fillStyle = gr; ctx.fillText(n, 300, 330);
+    ctx.strokeStyle = 'rgba(122,82,16,.55)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(120, 420); ctx.quadraticCurveTo(300, 400, 480, 420); ctx.stroke();
+    onPage(ctx, 330, 520); ctx.translate(330, 520); ctx.rotate(-8*Math.PI/180); ctx.globalAlpha = .88;
+    ctx.strokeStyle = '#b3261e'; ctx.fillStyle = '#b3261e'; ctx.lineWidth = 8; ctx.beginPath(); ctx.roundRect(-190, -80, 380, 160, 18); ctx.stroke();
+    ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(-176, -66, 352, 132, 12); ctx.stroke();
+    ctx.font = '800 50px Rubik, system-ui, sans-serif'; ctx.fillText('ПОСЛУШНО', 0, -20); ctx.font = '800 44px Rubik, system-ui, sans-serif'; ctx.fillText('ДЕТЕ!', 0, 34);
+    ctx.globalAlpha = 1; ctx.setTransform(1,0,0,1,0,0); }
+  function showBook(){ const n = heroName.value.trim();
+    if (!n){ heroName.classList.add('need'); heroName.focus(); return; }
+    const box = document.getElementById('bookprev'); box.hidden = false;
+    const go = () => { drawBook(); box.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'}); };
+    Promise.all([document.fonts ? document.fonts.load('italic 800 60px "Playfair Display"') : 0, document.fonts ? document.fonts.load('34px "Marck Script"') : 0,
+      bookImg.decode ? bookImg.decode().catch(()=>{}) : 0]).then(go, go); }
   try { const k = sessionStorage.getItem('kid'); if (k){ heroName.value = k; fName.value = k; setName(k); } } catch(e){}
 
   /* video */

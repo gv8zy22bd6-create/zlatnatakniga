@@ -177,7 +177,7 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
 </head>
 <body>
 
-<div class="deadline" id="deadline">Последен ден за поръчки: <b>21 декември</b></div>
+<div class="deadline" id="deadline">Последен ден за поръчки: <b>23 декември, 12:00 ч.</b></div>
 <canvas id="snow" aria-hidden="true"></canvas>
 
 <header class="hero">
@@ -306,7 +306,7 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
     <h2>Преди да поръчате</h2>
     <details><summary>Трябва ли снимка на детето?</summary><p>Не. Снимката е по желание (+3 €): слагаме я в златна рамка на сертификата и писмото. Във видеото не се използва. Снимката се изтрива до 30 дни след доставката.</p></details>
     <details><summary>Как да отпечатам сертификата и писмото?</summary><p>Получавате ги в PDF, формат A4, готови за печат. Отпечатайте в реален размер (100%), цветно, на най-високо качество. Сертификат: матова хартия 250 г/м², после рамка A4 или матово ламиниране (в копирен център е около 1–2 €). Писмо: кремава хартия, сгънато в плик до елхата сутринта на 25-ти.</p></details>
-    <details><summary>Кога ще получа видеото?</summary><p>До 24 часа по имейл, обикновено и по-бързо. Последен ден за поръчки е 21 декември, за да е готово за Коледа.</p></details>
+    <details><summary>Кога ще получа видеото?</summary><p>До 24 часа по имейл, обикновено и по-бързо. Последен ден за поръчки е 23 декември до 12:00 ч. (българско време). Всички поръчки дотогава получават видеото до Бъдни вечер.</p></details>
     <details><summary>Ще каже ли името правилно?</summary><p>Да. Затова питаме и как наричате детето вкъщи. Всяко видео се слуша и проверява от човек, преди да ви го изпратим.</p></details>
     <details><summary>Как да го пусна на детето?</summary><p>Получавате файл, който работи на телефон, таблет и телевизор. Най-силно е на голям екран, на тъмно, до елхата.</p></details>
     <details><summary>Мога ли да го подаря на внуче или кръщелник?</summary><p>Да. Попълвате данните на детето и вашия имейл, а после препращате видеото на родителите.</p></details>
@@ -315,7 +315,7 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
   </section>
 
   <section class="ps">
-    <p><b>P.S.</b> Накратко: за 12,98 € Дядо Коледа поздравява <span class="kid-or">детето ти</span> по име, на истински български. Казва на колко години е, споменава града ви и това, с което се гордеете тази година. После вписва името в Златната книга и слага печат „Послушно дете!“. Към видеото получавате и лично писмо от Дядо Коледа и сертификат „Послушно дете 2026“. Всичко идва до 24 часа, а ако не ви хареса, връщаме парите. Последен ден за поръчки: 21 декември.</p>
+    <p><b>P.S.</b> Накратко: за 12,98 € Дядо Коледа поздравява <span class="kid-or">детето ти</span> по име, на истински български. Казва на колко години е, споменава града ви и това, с което се гордеете тази година. После вписва името в Златната книга и слага печат „Послушно дете!“. Към видеото получавате и лично писмо от Дядо Коледа и сертификат „Послушно дете 2026“. Всичко идва до 24 часа, а ако не ви хареса, връщаме парите. Последен ден за поръчки: 23 декември, 12:00 ч.</p>
     <a class="btn btn-red" href="#order">Поръчай видеото<span class="kid-for"></span></a>
   </section>
 
@@ -347,7 +347,7 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
 </div>
 
 <div class="sticky" id="sticky">
-  <div class="t"><b id="st-title">Видео от Дядо Коледа</b><span class="sub" id="st-dead">Поръчки до 21 декември</span></div>
+  <div class="t"><b id="st-title">Видео от Дядо Коледа</b><span class="sub" id="st-dead">Поръчки до 23 декември</span></div>
   <a class="btn btn-red" href="#order">12,98 € · Поръчай</a>
 </div>
 
@@ -365,12 +365,12 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
     if(!reduce) requestAnimationFrame(snow); }
   requestAnimationFrame(snow);
 
-  /* real deadline: 21 Dec 2026, 23:59 Sofia (UTC+2) */
-  const end = new Date('2026-12-21T23:59:00+02:00');
+  /* real deadline: 23 Dec 2026, 12:00 Sofia (UTC+2); videos delivered by Christmas Eve */
+  const end = new Date('2026-12-23T12:00:00+02:00');
   function dl(){ const ms = end - new Date(); const el = document.getElementById('deadline'), st = document.getElementById('st-dead');
     if (ms <= 0){ el.textContent = 'Поръчките за Коледа 2026 са затворени.'; st.textContent = 'Поръчките са затворени'; return; }
     const d = Math.floor(ms/864e5), h = Math.floor(ms%864e5/36e5);
-    el.innerHTML = 'Остават <b>' + d + ' дни и ' + h + ' ч</b> за поръчки за Коледа · до 21 декември';
+    el.innerHTML = 'Остават <b>' + d + ' дни и ' + h + ' ч</b> за поръчки за Коледа · до 23 декември';
     st.textContent = 'Остават ' + d + ' дни за поръчки'; }
   dl(); setInterval(dl, 60000);
 

@@ -160,6 +160,7 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
 .bookprev .bp-cap b{color:var(--gold)}
 .bookprev canvas{display:block;width:100%;max-width:420px;height:auto;margin:0 auto;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 0 1px rgba(243,193,90,.35)}
 .bookprev .bp-sub{font-size:14px;color:var(--muted);margin:10px 0 0}
+.viber{display:inline-block;margin-top:12px;padding:10px 18px;border-radius:999px;background:#7360f2;color:#fff;font:600 15px var(--body);text-decoration:none}
 .namebox .need{outline:3px solid var(--red)}
 .cookie{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#0e1a3d;border-top:1px solid rgba(243,193,90,.45);box-shadow:0 -10px 30px rgba(0,0,0,.45);padding:14px max(16px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .cookie .in{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
@@ -197,6 +198,7 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
       <p class="bp-cap">📖 Ето как ще изглежда <b id="bp-name"></b> в Златната книга.</p>
       <canvas id="book" width="1080" height="1120" role="img" aria-label="Името на детето, изписано в Златната книга"></canvas>
       <p class="bp-sub">В пълното видео Дядо Коледа изписва името със златно перо и го казва на глас. Вижте пример отдолу ↓</p>
+      <a class="viber" id="viber-share" href="#" rel="nofollow">💜 Изпрати на баба във Viber</a>
     </div>
     <div class="trust"><span>На български, с правилно ударение</span><span>Снимка на детето по желание</span><span>Проверяваме всяко видео ръчно</span></div>
   </div>
@@ -267,6 +269,7 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
         <button type="button">Научи буквите</button><button type="button">Помага на сестричката</button><button type="button">Тръгна на детска градина</button><button type="button">Кара колело</button>
       </div>
       <label for="f-mail">Имейл, на който ще получите видеото<input id="f-mail" type="email" required placeholder="ime@primer.bg" autocomplete="email"></label>
+      <p class="hint" style="font-size:13px;color:var(--muted);margin:-4px 0 8px">🎁 Подарък за внуче или кръщелник? Напишете вашия имейл: видеото идва при вас и го препращате на родителите във Viber с едно натискане.</p>
       <label class="bump" for="f-bump"><input id="f-bump" type="checkbox"><span><b>Да, добави и братчето или сестричката (+6,99 €).</b> Второто дете получава свое лично видео, писмо и сертификат.</span></label>
       <div class="kid2" id="kid2" hidden>
         <b class="kid2-h">Второто дете</b>
@@ -309,7 +312,7 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
     <details><summary>Кога ще получа видеото?</summary><p>До 24 часа по имейл, обикновено и по-бързо. Последен ден за поръчки е 23 декември до 12:00 ч. (българско време). Всички поръчки дотогава получават видеото до Бъдни вечер.</p></details>
     <details><summary>Ще каже ли името правилно?</summary><p>Да. Затова питаме и как наричате детето вкъщи. Всяко видео се слуша и проверява от човек, преди да ви го изпратим.</p></details>
     <details><summary>Как да го пусна на детето?</summary><p>Получавате файл, който работи на телефон, таблет и телевизор. Най-силно е на голям екран, на тъмно, до елхата.</p></details>
-    <details><summary>Мога ли да го подаря на внуче или кръщелник?</summary><p>Да. Попълвате данните на детето и вашия имейл, а после препращате видеото на родителите.</p></details>
+    <details><summary>Мога ли да го подаря на внуче или кръщелник?</summary><p>Да. Попълвате данните на детето и вашия имейл, а после препращате видеото на родителите, например във Viber.</p></details>
     <details><summary>Истински ли е Дядо Коледа?</summary><p>Видеото е създадено с изкуствен интелект, а всяко послание се пише и проверява ръчно. За детето магията е истинска.</p></details>
     <details><summary>Какво правите с данните?</summary><p>Ползваме ги само за видеото и ги изтриваме 30 дни след доставката.</p></details>
   </section>
@@ -436,7 +439,11 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
   /* video */
   const v = document.getElementById('vid'), pb = document.getElementById('play');
   pb.addEventListener('click', () => { v.muted = false; v.controls = true; v.play().catch(()=>{}); pb.hidden = true; pb.style.display = 'none'; });
-  v.addEventListener('ended', () => { v.controls = false; pb.hidden = false; pb.lastChild.textContent = 'Пусни отново'; });
+  (function(){ const a = document.getElementById('viber-share'); if (!a) return;
+    a.addEventListener('click', e => { e.preventDefault(); const n = (document.getElementById('hero-name').value || '').trim();
+      const t = (n ? 'Виж: Дядо Коледа ще каже името на ' + n + ' на български 🎅 ' : 'Виж: Дядо Коледа казва името на детето на български 🎅 ') + location.origin + '/';
+      location.href = 'viber://forward?text=' + encodeURIComponent(t); }); })();
+  v.addEventListener('ended', () => { v.controls = false; v.load(); pb.hidden = false; pb.style.display = ''; pb.lastChild.textContent = 'Пусни отново'; });
 
   /* ages */
   const age = document.getElementById('f-age');

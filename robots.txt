@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /blagodarim.html
 
-Sitemap: https://zlatnatakniga.netlify.app/sitemap.xml
+Sitemap: https://zlatnatakniga.com/sitemap.xml

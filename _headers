@@ -4,7 +4,7 @@
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.clarity.ms https://c.bing.com; media-src 'self'; connect-src 'self' https://cloudflareinsights.com https://*.clarity.ms; form-action 'self' https://buy.stripe.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://www.clarity.ms https://*.clarity.ms https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.clarity.ms https://c.bing.com https://www.facebook.com; media-src 'self'; connect-src 'self' https://cloudflareinsights.com https://*.clarity.ms https://www.facebook.com https://connect.facebook.net; form-action 'self' https://buy.stripe.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
 
 /blagodarim.html
   X-Robots-Tag: noindex

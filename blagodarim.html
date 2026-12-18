@@ -28,5 +28,11 @@ a{color:var(--red)}
 <script>
 try{const d=JSON.parse(localStorage.getItem('zk_last')||'{}');
 if(d.ime){document.getElementById('nm').textContent=d.ime+(d.ime2?' и '+d.ime2+' вече са':'');if(d.ime2)document.querySelector('h1').innerHTML='Благодарим! '+d.ime+' и '+d.ime2+' вече са в Златната книга.'}
-if(d.oid)document.getElementById('oid').textContent=d.oid}catch(e){}
+if(d.oid)document.getElementById('oid').textContent=d.oid;
+/* Meta pixel: Purchase, only with consent and only once per order */
+if(localStorage.getItem('zk_consent')==='yes'&&d.oid&&localStorage.getItem('zk_px')!==d.oid){
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1176834388647723');fbq('track','PageView');
+fbq('track','Purchase',{value:parseFloat(String(d.suma||'14,98').replace(',','.')),currency:'EUR'},{eventID:d.oid});
+localStorage.setItem('zk_px',d.oid)}}catch(e){}
 </script></body></html>

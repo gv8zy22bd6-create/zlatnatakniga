@@ -344,7 +344,7 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
 
 <div class="cookie" id="cookie" role="dialog" aria-label="Бисквитки" hidden>
   <div class="in">
-    <p>Искаме да подобряваме сайта. С ваше разрешение Microsoft Clarity записва анонимно как се разглежда страницата (къде се натиска и докъде се стига). Без реклами и без продажба на данни. <a href="uslovia.html#biskvitki">Повече</a></p>
+    <p>Искаме да подобряваме сайта и рекламите си. С ваше разрешение Microsoft Clarity записва анонимно как се разглежда страницата, а пикселът на Meta (Facebook) мери кои реклами водят до поръчки. Не продаваме данни. <a href="uslovia.html#biskvitki">Повече</a></p>
     <div class="b"><button type="button" id="ck-no">Отказвам</button><button type="button" class="ok" id="ck-yes">Приемам</button></div>
   </div>
 </div>
@@ -489,7 +489,8 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
     fetch('/', { method:'POST', body:fd })
       .catch(()=>{})
       .finally(() => {
-        if (link) { try{localStorage.setItem('zk_last',JSON.stringify({ime:data.ime,ime2:data.ime2,oid}))}catch(e){}
+        if (link) { try{localStorage.setItem('zk_last',JSON.stringify({ime:data.ime,ime2:data.ime2,oid,suma:data.suma}))}catch(e){}
+          if (window.fbq) fbq('track','InitiateCheckout',{value:parseFloat(data.suma.replace(',','.')),currency:'EUR',num_items:two?2:1});
           location.href = link + '?prefilled_email=' + encodeURIComponent(mail.value) + '&client_reference_id=' + oid + '&locale=bg'; return; }
         pay.disabled = false; price(); done.hidden = false;
         done.textContent = 'Благодарим! Поръчката за ' + data.ime + ' е записана. До няколко часа ще получите имейл с линк за сигурно плащане. Видеото идва до 24 часа след плащането.';
@@ -511,16 +512,20 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
 })();
 </script>
 <script>
-/* analytics: Cloudflare (no cookies, always) + Microsoft Clarity only after consent */
+/* analytics: Cloudflare (no cookies, always) + Microsoft Clarity and Meta pixel only after consent */
 (function(){
-  var CLARITY = 'zrfp84f3kl', KEY = 'zk_consent', box = document.getElementById('cookie');
+  var CLARITY = 'zrfp84f3kl', PIXEL = '1176834388647723', KEY = 'zk_consent', box = document.getElementById('cookie');
   function get(){ try { return localStorage.getItem(KEY); } catch(e){ return null; } }
   function set(v){ try { localStorage.setItem(KEY, v); } catch(e){} }
   function clarity(){ if (window.clarity) return;
     (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",CLARITY);
     window.clarity('consent'); }
-  var v = get(); if (v === 'yes') clarity(); else if (v !== 'no') box.hidden = false;
-  document.getElementById('ck-yes').onclick = function(){ set('yes'); box.hidden = true; clarity(); };
+  function pixel(){ if (window.fbq) return;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', PIXEL); fbq('track', 'PageView'); fbq('track', 'ViewContent', {content_name:'Лично видео от Дядо Коледа', value:14.98, currency:'EUR'}); }
+  function all(){ clarity(); pixel(); }
+  var v = get(); if (v === 'yes') all(); else if (v !== 'no') box.hidden = false;
+  document.getElementById('ck-yes').onclick = function(){ set('yes'); box.hidden = true; all(); };
   document.getElementById('ck-no').onclick = function(){ set('no'); box.hidden = true; };
   document.getElementById('cookie-open').onclick = function(e){ e.preventDefault(); box.hidden = false; };
 })();

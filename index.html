@@ -121,6 +121,13 @@ fieldset.sex legend{font-weight:600;font-size:14px;padding:0;margin-bottom:5px}
 .after{background:#fff;border-radius:14px;padding:14px;font-size:14px;display:flex;flex-direction:column;gap:8px}
 .after b{color:#5a160f}
 .err{color:#b3261e;font-size:13px;font-weight:600}
+.bad{border-color:#b3261e!important;box-shadow:0 0 0 3px rgba(179,38,30,.18)!important;background:#fff6f5!important}
+fieldset.bad{border:2px solid #b3261e!important;border-radius:12px;padding:6px 8px}
+fieldset.bad legend{padding:0 4px;background:inherit}
+.fmsg{display:block;color:#b3261e;font-size:13px;font-weight:700;margin:4px 0 2px}
+.fmsg::before{content:"⚠ "}
+@keyframes zkshake{0%,100%{transform:none}20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.shake{animation:zkshake .4s}
 #done{background:#e6f3e8;border-radius:12px;padding:12px;color:#1d4a2a;font-size:14px}
 
 /* guarantee */
@@ -462,6 +469,21 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
   phOn.addEventListener('change', () => { phBox.hidden = !phOn.checked; price(); });
   bump.addEventListener('change', () => { price(); const k2 = document.getElementById('kid2'); k2.hidden = !bump.checked; if (bump.checked) document.getElementById('f2-name').focus(); });
 
+  /* validation: red fields + message under each + scroll to the first */
+  const MSG = {'f-name':'Напишете името на детето.','sx-m':'Изберете: момче или момиче.','f-age':'Изберете възрастта.','f-city':'Напишете града или селото.','f-ach':'Напишете с какво се гордеете (едно изречение е достатъчно).','f-mail':'Напишете имейл, на който да получите видеото.','f-photo':'Добавете снимка или махнете отметката за снимка.','f2-name':'Напишете името на второто дете.','sx2-m':'Второто дете: момче или момиче?','f2-age':'Изберете възрастта на второто дете.','f2-ach':'С какво се гордеете с второто дете?'};
+  function boxOf(el){ return el.type === 'radio' ? el.closest('fieldset') : el; }
+  function markBad(el){ const b = boxOf(el); b.classList.add('bad');
+    let msg = MSG[el.id] || 'Попълнете това поле.'; if (el.id === 'f-mail' && el.value.trim()) msg = 'Имейлът изглежда непълен – проверете го, за да получите видеото.';
+    const host = el.type === 'radio' ? b : (el.closest('label') || el);
+    if (!host.querySelector(':scope > .fmsg')) { const m = document.createElement('span'); m.className = 'fmsg'; m.textContent = msg; host.appendChild(m); } }
+  function clearBad(){ document.querySelectorAll('#form .bad').forEach(x => x.classList.remove('bad')); document.querySelectorAll('#form .fmsg').forEach(x => x.remove()); }
+  document.getElementById('form').addEventListener('input', ev => fixOne(ev.target));
+  document.getElementById('form').addEventListener('change', ev => fixOne(ev.target));
+  function fixOne(t){ const b = boxOf(t); if (!b || !b.classList || !b.classList.contains('bad')) return;
+    const ok = t.type === 'radio' ? true : (t.type === 'file' ? !!t.files[0] : !!t.value.trim());
+    if (ok) { b.classList.remove('bad'); const host = t.type === 'radio' ? b : (t.closest('label') || t); const m = host.querySelector(':scope > .fmsg'); if (m) m.remove();
+      if (!document.querySelector('#form .bad')) document.getElementById('err').hidden = true; } }
+
   /* submit */
   document.getElementById('form').addEventListener('submit', e => { e.preventDefault();
     const err = document.getElementById('err'), done = document.getElementById('done');
@@ -474,8 +496,17 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
     }
     miss = miss.sort((a, b) => a.compareDocumentPosition(b) & 2 ? 1 : -1);
     const mail = document.getElementById('f-mail');
-    if (miss.length){ err.hidden = false; let lab = miss[0].type === 'radio' ? 'Детето е' : miss[0].closest('label').firstChild.textContent.trim(); if (miss[0].closest('#kid2')) lab = 'Второто дете: ' + lab; err.textContent = 'Попълнете полето „' + lab + '“.'; miss[0].focus(); return; }
-    if (!/^\S+@\S+\.\S+$/.test(mail.value)){ err.hidden = false; err.textContent = 'Имейлът изглежда непълен. Проверете го, за да получите видеото.'; mail.focus(); return; }
+    if (!miss.includes(mail) && mail.value.trim() && !/^\S+@\S+\.\S+$/.test(mail.value.trim())) miss.push(mail);
+    miss = miss.sort((a, b) => a.compareDocumentPosition(b) & 2 ? 1 : -1);
+    clearBad();
+    if (miss.length){
+      miss.forEach(markBad);
+      err.hidden = false; err.textContent = miss.length === 1 ? 'Остана едно поле – маркирано е в червено горе.' : 'Остават ' + miss.length + ' полета – маркирани са в червено горе.';
+      const first = miss[0], box = first.type === 'radio' ? first.closest('fieldset') : (first.closest('label') || first);
+      box.scrollIntoView({behavior:'smooth', block:'center'});
+      box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
+      setTimeout(() => { try { (first.type === 'radio' ? first : first).focus({preventScroll:true}); } catch(_){} }, 450);
+      return; }
     err.hidden = true;
     const v = id => (document.getElementById(id)||{}).value || '';
     const two = bump.checked;

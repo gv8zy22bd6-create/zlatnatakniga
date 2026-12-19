@@ -62,6 +62,19 @@ section{padding-block:44px}
 .trust{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:13px;color:#d4dbea}
 .trust span::before{content:"✓ ";color:var(--gold)}
 
+
+/* hero video first */
+.hero{min-height:0;align-items:flex-start}
+.hero .wrap{padding-block:16px 30px}
+.hero h1{font-size:clamp(25px,6.8vw,40px);margin:4px 0 10px}
+.hero .hero-player{margin:0 auto;max-width:min(380px,calc(50vh * 9 / 16));width:100%}
+.hero .hero-player .play{justify-content:flex-end;padding-bottom:16px;background:linear-gradient(180deg,rgba(0,0,0,0) 62%,rgba(0,0,0,.55))}
+.hero .hero-player .play i{display:none}
+.hero .hero-player .play span{background:rgba(243,193,90,.96);color:#3b2507;font:700 15px var(--body);padding:11px 16px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.4);animation:pulse 2s infinite}
+.hero-cta{display:flex;width:100%;max-width:440px;margin:16px auto 0;text-align:center;line-height:1.25}
+.hero-small{text-align:center;font-size:13px;color:#d4dbea;margin:8px 0 14px}
+.hero p.sub{font-size:15.5px}
+
 /* demo video */
 .player{position:relative;max-width:380px;margin:16px auto 0;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(243,193,90,.35)}
 .player video{width:100%;height:100%;display:block;object-fit:cover}
@@ -191,8 +204,14 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
 <header class="hero">
   <div class="wrap">
     <span class="eyebrow">Коледа 2026 · на истински български</span>
-    <h1>Тази Коледа Дядо Коледа ще каже <em id="h-name">името на детето ти</em>. На истински български.</h1>
-    <p class="sub">Лично видео от работилницата му: името се изписва в Златната книга и пада печат „Послушно дете!“. Готово до 24 часа, без нужда от снимка.</p>
+    <h1>Дядо Коледа ще каже <em id="h-name">името на детето ти</em>. На истински български.</h1>
+    <div class="player hero-player">
+      <video id="vid" src="demo-mitko.mp4?v=2#t=12.6" poster="poster-mitko.jpg?v=2" playsinline muted autoplay preload="metadata"></video>
+      <button class="play" id="play" type="button" aria-label="Пусни видеото със звук"><i></i><span>🔊 Пусни със звук</span></button>
+    </div>
+    <a class="btn btn-red hero-cta" href="#order">🎅 Искам такова видео за моето дете · 14,98 €</a>
+    <p class="hero-small">Готово до 24 часа · Изпращаме го на имейла ви · Ако не ви хареса, връщаме парите</p>
+    <p class="sub">Във вашето видео Дядо Коледа казва <b class="kid-say">името на вашето дете</b>, възрастта, града и с какво се гордеете, а името се изписва в Златната книга. Без нужда от снимка.</p>
     <div class="namebox">
       <label for="hero-name">Как се казва детето?</label>
       <div class="row">
@@ -204,7 +223,7 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
     <div class="bookprev" id="bookprev" hidden>
       <p class="bp-cap">📖 Ето как ще изглежда <b id="bp-name"></b> в Златната книга.</p>
       <canvas id="book" width="1080" height="1120" role="img" aria-label="Името на детето, изписано в Златната книга"></canvas>
-      <p class="bp-sub">В пълното видео Дядо Коледа изписва името със златно перо и го казва на глас. Вижте пример отдолу ↓</p>
+      <p class="bp-sub">В пълното видео Дядо Коледа изписва името със златно перо и го казва на глас, точно като в примера горе ↑</p>
       <a class="viber" id="viber-share" href="#" rel="nofollow">💜 Изпрати на баба във Viber</a>
     </div>
     <div class="trust"><span>На български, с правилно ударение</span><span>Снимка на детето по желание</span><span>Проверяваме всяко видео ръчно</span></div>
@@ -212,17 +231,6 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
 </header>
 
 <main class="wrap">
-  <section id="demo" style="padding-top:34px">
-    <span class="eyebrow">🎬 Пример · пусни със звук</span>
-    <h2>А така звучи пълното видео: <span class="gold">„Послание за Митко“</span></h2>
-    <p class="sub">Това е <b>пример за Митко</b> (5 г., Пловдив). Във вашето видео Дядо Коледа ще каже <b class="kid-say">името на вашето дете</b>, възрастта, града и с какво се гордеете. Изработваме го до 24 часа след поръчката.</p>
-    <div class="player">
-      <video id="vid" src="demo-mitko.mp4?v=2" poster="poster-mitko.jpg?v=2" playsinline preload="none"></video>
-      <button class="play" id="play" type="button" aria-label="Пусни видеото със звук"><i></i>Пусни със звук</button>
-    </div>
-    <p class="note">Това е пълното видео: Дядо Коледа казва името, възрастта, града и постижението, а името се изписва в Златната книга.</p>
-    <div style="display:flex;justify-content:center;margin-top:16px"><a class="btn btn-red" href="#order">Искам такова видео · 14,98 €</a></div>
-  </section>
 
   <section>
     <span class="eyebrow">Защо Златната книга</span>
@@ -445,12 +453,16 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
 
   /* video */
   const v = document.getElementById('vid'), pb = document.getElementById('play');
-  pb.addEventListener('click', () => { v.muted = false; v.controls = true; v.play().catch(()=>{}); pb.hidden = true; pb.style.display = 'none'; });
+  let full = false; const P0 = 12.6, P1 = 40;   /* беззвучен преглед: Дядо Коледа + книгата */
+  const startPreview = () => { if (full) return; try { v.currentTime = P0; } catch(e){} v.play().catch(()=>{}); };
+  v.addEventListener('loadedmetadata', startPreview, {once:true});
+  v.addEventListener('timeupdate', () => { if (!full && v.currentTime > P1) { try { v.currentTime = P0; } catch(e){} } });
+  pb.addEventListener('click', () => { full = true; v.currentTime = 0; v.muted = false; v.controls = true; v.play().catch(()=>{}); pb.hidden = true; pb.style.display = 'none'; });
   (function(){ const a = document.getElementById('viber-share'); if (!a) return;
     a.addEventListener('click', e => { e.preventDefault(); const n = (document.getElementById('hero-name').value || '').trim();
       const t = (n ? 'Виж: Дядо Коледа ще каже името на ' + n + ' на български 🎅 ' : 'Виж: Дядо Коледа казва името на детето на български 🎅 ') + location.origin + '/';
       location.href = 'viber://forward?text=' + encodeURIComponent(t); }); })();
-  v.addEventListener('ended', () => { v.controls = false; v.load(); pb.hidden = false; pb.style.display = ''; pb.lastChild.textContent = 'Пусни отново'; });
+  v.addEventListener('ended', () => { v.controls = false; pb.hidden = false; pb.style.display = ''; pb.querySelector('span').textContent = 'Пусни отново'; });
 
   /* ages */
   const age = document.getElementById('f-age');

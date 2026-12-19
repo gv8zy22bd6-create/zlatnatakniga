@@ -67,12 +67,19 @@ section{padding-block:44px}
 .hero{min-height:0;align-items:flex-start}
 .hero .wrap{padding-block:16px 30px}
 .hero h1{font-size:clamp(25px,6.8vw,40px);margin:4px 0 10px}
-.hero .hero-player{margin:0 auto;max-width:min(380px,calc(50vh * 9 / 16));width:100%}
-.hero .hero-player .play{justify-content:flex-end;padding-bottom:16px;background:linear-gradient(180deg,rgba(0,0,0,0) 62%,rgba(0,0,0,.55))}
+.hero .hero-player{margin:0 auto;width:100%;max-width:min(360px,calc(50vh * 9 / 16));max-width:min(360px,max(160px,calc((100svh - 390px) * 9 / 16)))}
+@media (max-height:720px){.hero h1{font-size:23px;margin:2px 0 8px}.hero .wrap{padding-block:10px 24px}.hero .eyebrow{font-size:11px}.hero-cta{margin-top:10px}}
+.hero .hero-player .play{justify-content:flex-end;align-items:flex-end;padding:0 10px 10px 0;background:none}
 .hero .hero-player .play i{display:none}
-.hero .hero-player .play span{background:rgba(243,193,90,.96);color:#3b2507;font:700 15px var(--body);padding:11px 16px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.4);animation:pulse 2s infinite}
+.hero .hero-player .play span{background:rgba(243,193,90,.96);color:#3b2507;font:700 13px var(--body);padding:8px 12px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.4);animation:pulse 2s infinite}
+.hp-tag{position:absolute;left:8px;top:8px;z-index:2;background:rgba(0,0,0,.55);color:#fff;font:600 11px var(--body);padding:4px 8px;border-radius:999px;pointer-events:none}
+.cap{position:absolute;left:6%;right:6%;bottom:52px;z-index:2;text-align:center;font:700 clamp(14px,4.2vw,18px)/1.25 var(--body);color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.9),0 0 2px #000;pointer-events:none;opacity:0;transition:opacity .25s}
+.cap.on{opacity:1}
+.cap b{color:var(--gold-2)}
+.hero-cta{font-size:16px;padding:14px 16px}
+.hero-small .gar{color:var(--gold-2);font-size:14px}
 .hero-cta{display:flex;width:100%;max-width:440px;margin:16px auto 0;text-align:center;line-height:1.25}
-.hero-small{text-align:center;font-size:13px;color:#d4dbea;margin:8px 0 14px}
+.hero-small{text-align:center;font-size:12.5px;color:#d4dbea;margin:8px 0 14px;line-height:1.5}
 .hero p.sub{font-size:15.5px}
 
 /* demo video */
@@ -206,11 +213,13 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
     <span class="eyebrow">Коледа 2026 · на истински български</span>
     <h1>Дядо Коледа ще каже <em id="h-name">името на детето ти</em>. На истински български.</h1>
     <div class="player hero-player">
-      <video id="vid" src="demo-mitko.mp4?v=3#t=12.6" poster="poster-mitko.jpg?v=2" playsinline muted autoplay preload="metadata"></video>
-      <button class="play" id="play" type="button" aria-label="Пусни видеото със звук"><i></i><span>🔊 Пусни със звук</span></button>
+      <video id="vid" src="demo-mitko.mp4?v=3#t=24.5" poster="poster-mitko.jpg?v=2" playsinline muted autoplay preload="metadata"></video>
+      <div class="hp-tag">Пример за Митко</div>
+      <div class="cap" id="cap" aria-live="off"></div>
+      <button class="play" id="play" type="button" aria-label="Пусни видеото със звук"><span>🔊 Пусни със звук</span></button>
     </div>
-    <a class="btn btn-red hero-cta" href="#order">🎅 Искам такова видео за моето дете · 14,98 €</a>
-    <p class="hero-small">Готово до 24 часа · Изпращаме го на имейла ви · Ако не ви хареса, връщаме парите</p>
+    <a class="btn btn-red hero-cta" href="#order">🎅 Искам Дядо Коледа да каже името на моето дете · 14,98 €</a>
+    <p class="hero-small"><b class="gar">✅ Ако не ви хареса, връщаме парите.</b><br>Готово до 24 часа · изпращаме го на имейла ви</p>
     <p class="sub">Във вашето видео Дядо Коледа казва <b class="kid-say">името на вашето дете</b>, възрастта, града и с какво се гордеете, а името се изписва в Златната книга. Без нужда от снимка.</p>
     <div class="namebox">
       <label for="hero-name">Как се казва детето?</label>
@@ -453,11 +462,19 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
 
   /* video */
   const v = document.getElementById('vid'), pb = document.getElementById('play');
-  let full = false; const P0 = 12.6, P1 = 40;   /* беззвучен преглед: Дядо Коледа + книгата */
+  let full = false; const P0 = 24.5, P1 = 47.6;   /* беззвучен преглед: „кой е в книгата“ → името → печатът, с надписи */
+  const CAPS = [[25.0,28.2,'„Хайде да видим кой е в книгата днес…“'],[28.8,31.4,'„<b>Митко</b>… ето те!“'],[32.1,35.9,'„Знам, че си на <b>пет години</b> и живееш в <b>Пловдив</b>.“'],
+    [35.9,39.5,'„И знам, че тази година се научи да <b>караш колело</b>.“'],[39.5,41.6,'„Ти си <b>златно дете</b>!“'],[41.7,46.8,'„И Златната книга казва… ти си <b>послушно дете</b>!“']];
+  const capEl = document.getElementById('cap'); let capI = -1;
   const startPreview = () => { if (full) return; try { v.currentTime = P0; } catch(e){} v.play().catch(()=>{}); };
   v.addEventListener('loadedmetadata', startPreview, {once:true});
-  v.addEventListener('timeupdate', () => { if (!full && v.currentTime > P1) { try { v.currentTime = P0; } catch(e){} } });
-  pb.addEventListener('click', () => { full = true; v.currentTime = 0; v.muted = false; v.controls = true; v.play().catch(()=>{}); pb.hidden = true; pb.style.display = 'none'; });
+  v.addEventListener('timeupdate', () => {
+    if (full) return;
+    if (v.currentTime > P1) { try { v.currentTime = P0; } catch(e){} }
+    const t = v.currentTime, i = CAPS.findIndex(c => t >= c[0] && t < c[1]);
+    if (i !== capI) { capI = i; if (i >= 0) { capEl.innerHTML = CAPS[i][2]; capEl.classList.add('on'); } else capEl.classList.remove('on'); }
+  });
+  pb.addEventListener('click', () => { capEl.classList.remove('on'); document.querySelector('.hp-tag').hidden = true; full = true; v.currentTime = 0; v.muted = false; v.controls = true; v.play().catch(()=>{}); pb.hidden = true; pb.style.display = 'none'; });
   (function(){ const a = document.getElementById('viber-share'); if (!a) return;
     a.addEventListener('click', e => { e.preventDefault(); const n = (document.getElementById('hero-name').value || '').trim();
       const t = (n ? 'Виж: Дядо Коледа ще каже името на ' + n + ' на български 🎅 ' : 'Виж: Дядо Коледа казва името на детето на български 🎅 ') + location.origin + '/';
@@ -571,7 +588,7 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', PIXEL); fbq('track', 'PageView'); fbq('track', 'ViewContent', {content_name:'Лично видео от Дядо Коледа', value:14.98, currency:'EUR'}); }
   function all(){ clarity(true); pixel(); }
-  var v = get(); if (v === 'yes') all(); else { clarity(false); if (v !== 'no') box.hidden = false; }
+  var v = get(); if (v === 'yes') all(); else { clarity(false); if (v !== 'no') { box.hidden = false; setTimeout(function(){ if (!get()) box.hidden = true; }, 12000); } }
   document.getElementById('ck-yes').onclick = function(){ set('yes'); box.hidden = true; all(); };
   document.getElementById('ck-no').onclick = function(){ set('no'); box.hidden = true; };
   document.getElementById('cookie-open').onclick = function(e){ e.preventDefault(); box.hidden = false; };

@@ -67,7 +67,7 @@ section{padding-block:44px}
 .hero{min-height:0;align-items:flex-start}
 .hero .wrap{padding-block:16px 30px}
 .hero h1{font-size:clamp(25px,6.8vw,40px);margin:4px 0 10px}
-.hero .hero-player{margin:0 auto;width:100%;max-width:min(360px,calc(50vh * 9 / 16));max-width:min(360px,max(150px,calc((100svh - 470px) * 9 / 16)))}
+.hero .hero-player{margin:0 auto;width:100%;max-width:min(360px,calc(50vh * 9 / 16));max-width:min(360px,max(140px,calc((100svh - 600px) * 9 / 16)))}
 @media (max-height:720px){.hero h1{font-size:23px;margin:2px 0 8px}.hero .wrap{padding-block:10px 24px}.hero .eyebrow{font-size:11px}.hero-cta{margin-top:10px}}
 .hero .hero-player .play{justify-content:flex-end;align-items:flex-end;padding:0 10px 10px 0;background:none}
 .hero .hero-player .play i{display:none}
@@ -83,6 +83,9 @@ section{padding-block:44px}
 .hero p.sub{font-size:15.5px}
 
 
+.g100{position:relative;z-index:3;background:linear-gradient(90deg,#f3c15a,#ffe39a,#f3c15a);color:#2a1700;text-align:center;font:800 clamp(15px,4.4vw,22px)/1.2 var(--body);letter-spacing:.2px;padding:9px max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px));box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.g100 small{display:block;font:600 11.5px/1.35 var(--body);margin-top:3px;opacity:.85}
+.g-big{display:block;margin:12px auto 0;max-width:440px;border:2px solid var(--gold-2);border-radius:14px;padding:10px;text-align:center;color:var(--gold-2);font:800 17px/1.3 var(--body)}
 /* free lead magnet in hero */
 .freehero{margin:14px auto 0;max-width:440px;background:rgba(10,16,38,.82);border:1.5px solid rgba(243,193,90,.7);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;text-align:center}
 .fh-t{color:var(--gold-2);font-size:15.5px;line-height:1.3}
@@ -93,6 +96,15 @@ section{padding-block:44px}
 .fh-msg{font-size:14px;color:#fff;font-weight:600}
 .fh-small{font-size:12px;color:#c9d1e3;line-height:1.4}
 .hero-paid{display:block;max-width:440px;margin:10px auto 14px;text-align:center;font-size:13px;color:#ffd98a;text-decoration:underline;text-underline-offset:3px}
+
+
+/* mega guarantee */
+.g100-big{display:block;font:900 clamp(24px,7.5vw,38px)/1.05 var(--body);letter-spacing:.5px}
+.mega-g{display:flex;flex-direction:column;align-items:center;gap:2px;max-width:440px;margin:12px auto 0;padding:12px 10px;border-radius:16px;background:linear-gradient(180deg,#1f7a3a,#145a2a);border:2px solid #7fe39b;box-shadow:0 8px 30px rgba(31,122,58,.45);text-align:center;color:#fff}
+.mg-big{font:900 clamp(26px,8vw,40px)/1.05 var(--body);letter-spacing:.5px}
+.mg-mid{font:800 clamp(15px,4.6vw,20px)/1.2 var(--body)}
+.mg-small{font-size:12px;line-height:1.35;opacity:.92;margin-top:2px}
+#form .mega-g{margin:14px 0 12px}
 
 /* demo video */
 .player{position:relative;max-width:380px;margin:16px auto 0;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(243,193,90,.35)}
@@ -220,6 +232,7 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
 <div class="deadline" id="deadline">Последен ден за поръчки: <b>23 декември, 12:00 ч.</b></div>
 <canvas id="snow" aria-hidden="true"></canvas>
 
+<div class="g100"><span class="g100-big">🛡️ 100% ГАРАНЦИЯ</span>НЕ ВИ ХАРЕСА → ВРЪЩАМЕ ВСИЧКИ ПАРИ<small>Без въпроси · до 30 дни · записано в Общите условия · сигурно плащане чрез Stripe</small></div>
 <header class="hero">
   <div class="wrap">
     <span class="eyebrow">Коледа 2026 · на истински български</span>
@@ -230,6 +243,7 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
       <div class="cap" id="cap" aria-live="off"></div>
       <button class="play" id="play" type="button" aria-label="Пусни видеото със звук"><span>🔊 Пусни със звук</span></button>
     </div>
+    
     <div class="freehero" id="freehero">
       <b class="fh-t">🎁 Безплатно: Дядо Коледа казва името на <u>вашето</u> дете</b>
       <div class="fh-row"><input id="hero-name" autocomplete="off" placeholder="Име на детето (напр. Митко)" maxlength="24" aria-label="Име на детето"><input id="fh-mail" type="email" autocomplete="email" placeholder="Вашият имейл" aria-label="Имейл"></div>
@@ -237,7 +251,8 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
       <span class="fh-msg" id="fh-msg" hidden></span>
       <span class="fh-small">Кратко видео: името се изписва в Златната книга и Дядо Коледа го казва. Идва на имейла ви до няколко часа. Без плащане, без карта.</span>
     </div>
-    <a class="hero-paid" href="#order">или направо пълното видео (възраст, град, с какво се гордеете) · 14,98 € · връщаме парите, ако не ви хареса ›</a>
+    <a class="hero-paid" href="#order">или направо пълното видео (възраст, град, с какво се гордеете) · 14,98 € ›</a>
+    <div class="g-big">🛡️ 100% ГАРАНЦИЯ<br><span style="font-weight:600;font-size:14px;color:#fff">Не ви хареса? Връщаме ВСИЧКИ пари. Без въпроси.</span></div>
     <p class="sub">Във вашето видео Дядо Коледа казва <b class="kid-say">името на вашето дете</b>, възрастта, града и с какво се гордеете, а името се изписва в Златната книга. Без нужда от снимка.</p>
     <div class="bookprev" id="bookprev" hidden>
       <p class="bp-cap">📖 Ето как ще изглежда <b id="bp-name"></b> в Златната книга.</p>
@@ -281,7 +296,7 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
       <p class="print-note">Готови за печат в A4, остри и при ламиниране или в рамка.</p>
       <div class="price"><div><strong>14,98 €</strong><br><small>еднократно · с включен ДДС</small></div><div class="compare">По-малко от една играчка, която ще бъде забравена до Нова година.</div></div>
       <a class="btn btn-red" href="#order">Поръчай видеото<span class="kid-for"></span></a>
-      <div class="zr"><b>🛡️ Гаранция „Усмивка“: 0 риск за вас</b><span>Ако видеото не ви хареса, пишете ни до 7 дни. Поправяме го безплатно или ви връщаме парите изцяло, без въпроси.</span></div>
+      <div class="zr"><b style="font-size:19px">🛡️ 100% ГАРАНЦИЯ: 0 риск за вас</b><span>Ако видеото не ви хареса, пишете ни до 30 дни и ви връщаме ВСИЧКИ пари, без въпроси. Или го поправяме безплатно, ако предпочитате. Гаранцията е записана в Общите условия.</span></div>
     </div>
   </section>
 
@@ -323,7 +338,8 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
       </div>
       <div class="total"><span>Общо</span><span id="total">14,98 €</span></div>
       <p class="err" id="err" hidden></p>
-      <button class="btn btn-red" type="submit" id="pay">Към плащане · 14,98 €</button>
+      <div class="mega-g"><span class="mg-big">🛡️ 100% ГАРАНЦИЯ</span><span class="mg-mid">НЕ ВИ ХАРЕСА? ВРЪЩАМЕ ВСИЧКИ ПАРИ.</span><span class="mg-small">Без въпроси · без условия · до 30 дни · един имейл и парите се връщат по картата. Гаранцията ни е по-силна от закона.</span></div>
+<button class="btn btn-red" type="submit" id="pay">Към плащане · 14,98 €</button>
       <p style="font-size:12.5px;color:#6e5a3e;margin:8px 0 0;text-align:center">С поръчката приемате <a href="uslovia.html" target="_blank" style="color:inherit">общите условия и политиката за поверителност</a>.</p>
       <div class="secure"><span>🔒 Сигурно плащане с карта</span><span>Apple Pay · Google Pay</span><span>Без абонамент</span></div>
       <div class="after"><b>Какво става след плащането</b><span>1. Веднага: имейл с потвърждение.</span><span>2. До 24 часа: имейл с видеото, писмото и сертификата.</span><span>3. Нещо не е наред с името? Пишете ни и го правим наново безплатно.</span></div>
@@ -407,7 +423,7 @@ footer{padding-block:30px 120px;font-size:12.5px;color:var(--muted);display:flex
   function dl(){ const ms = end - new Date(); const el = document.getElementById('deadline'), st = document.getElementById('st-dead');
     if (ms <= 0){ el.textContent = 'Поръчките за Коледа 2026 са затворени.'; st.textContent = 'Поръчките са затворени'; return; }
     const d = Math.floor(ms/864e5), h = Math.floor(ms%864e5/36e5);
-    el.innerHTML = 'Остават <b>' + d + ' дни и ' + h + ' ч</b> за поръчки за Коледа · до 23 декември';
+    el.innerHTML = 'Остават <b>' + d + ' дни и ' + h + ' ч</b> · 🛡️ <b>100% гаранция</b> – връщаме парите';
     st.textContent = 'Остават ' + d + ' дни за поръчки'; }
   dl(); setInterval(dl, 60000);
 
